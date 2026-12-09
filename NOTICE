@@ -3,4 +3,3 @@ Source revision: d1fb04cbf5aee0873b710bc449e34d75817a2ce8
 License: Apache License, Version 2.0 (see LICENSE).
 Extraction and changes are recorded in docs/PROVENANCE.md and docs/provenance.json.
 The standalone Metal adaptation is not an upstream Confiron release.
-

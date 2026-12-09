@@ -9,4 +9,3 @@ Derived from Confiron / llm-optimizer-trt at revision `d1fb04cbf5aee0873b710bc44
 * Streaming/metrics, persistence, configuration identity, failure handling, replication and reporting were rewritten around the reusable Confiron contracts to remove CUDA/NVML, remote and multi-GPU orchestration, other engine adapters and their configuration assumptions. These modules are not copied GPU adapters with renamed flags.
 
 All modifications in this standalone repository are marked by this document and its git history. The upstream Apache-2.0 LICENSE is included unchanged. No upstream NOTICE file was found. The user requested a private local repository; no remote is configured.
-

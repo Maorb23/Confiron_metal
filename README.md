@@ -63,4 +63,3 @@ Run all six canonical compression pairs explicitly with `.venv/bin/python script
 ```
 
 See [provenance](docs/PROVENANCE.md), [architecture](docs/architecture.md), and [on-device evidence](docs/ON_DEVICE.md). Source attribution and Apache-2.0 licensing are preserved. The original Confiron checkout is never a runtime dependency. Any future hosted repository must be created **private**.
-
