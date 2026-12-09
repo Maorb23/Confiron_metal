@@ -1,0 +1,764 @@
+[
+  {
+    "experiment": "71f620030dbe903222207fcef1f6bfec0e9e01756d4340a75be713039803168a",
+    "acceptance_availability": "available",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/71f620030dbe903222207fcef1f6bfec0e9e01756d4340a75be713039803168a/attempts/1796810573395420000-fd2731c0a40f46c68facd19f5a3b66b2",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 46.206667082225366,
+      "p95_e2e_s": 0.21497587183839642,
+      "p95_tpot_s": 0.01939945544678873,
+      "p95_ttft_s": 0.08065106692956761,
+      "requests": 8,
+      "requests_per_s": 6.059890764882015,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 58.255025581610916,
+          "p95_e2e_s": 0.14099024544702843,
+          "p95_tpot_s": 0.011689557670615613,
+          "p95_ttft_s": 0.052779750386253,
+          "requests": 8,
+          "requests_per_s": 7.6400033549653665,
+          "wall_s": 1.0471199590247124
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 34.158308582839815,
+          "p95_e2e_s": 0.2889614982297644,
+          "p95_tpot_s": 0.027109353222961846,
+          "p95_ttft_s": 0.1085223834728822,
+          "requests": 8,
+          "requests_per_s": 4.479778174798664,
+          "wall_s": 1.7858027089387178
+        }
+      ],
+      "wall_s": 1.4164613339817151
+    },
+    "candidate": {
+      "VLLM_METAL_DECODE_PIPELINE": 0,
+      "async_scheduling": false,
+      "speculative_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 3,
+        "prompt_lookup_max": 5,
+        "prompt_lookup_min": 1
+      }
+    },
+    "constraints": [
+      0.12129909591222407,
+      1.9120974808845892,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 25.75742669149484,
+      "p95_e2e_s": 0.5088366062613204,
+      "p95_tpot_s": 0.058433050881805164,
+      "p95_ttft_s": 0.0984990751254372,
+      "requests": 8,
+      "requests_per_s": 3.378023172655061,
+      "wall_s": 2.368248999817297
+    },
+    "reasons": [],
+    "speculation_counters": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total": 0.0,
+      "vllm:spec_decode_num_accepted_tokens_total": 0.0,
+      "vllm:spec_decode_num_draft_tokens_total": 31.0,
+      "vllm:spec_decode_num_drafts_total": 11.0
+    },
+    "status": "effective"
+  },
+  {
+    "experiment": "71f620030dbe903222207fcef1f6bfec0e9e01756d4340a75be713039803168a",
+    "acceptance_availability": "available",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/71f620030dbe903222207fcef1f6bfec0e9e01756d4340a75be713039803168a/attempts/1796810600051661000-651e3087ecda4b73a5afe55351cc97c5",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 46.206667082225366,
+      "p95_e2e_s": 0.21497587183839642,
+      "p95_tpot_s": 0.01939945544678873,
+      "p95_ttft_s": 0.08065106692956761,
+      "requests": 8,
+      "requests_per_s": 6.059890764882015,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 58.255025581610916,
+          "p95_e2e_s": 0.14099024544702843,
+          "p95_tpot_s": 0.011689557670615613,
+          "p95_ttft_s": 0.052779750386253,
+          "requests": 8,
+          "requests_per_s": 7.6400033549653665,
+          "wall_s": 1.0471199590247124
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 34.158308582839815,
+          "p95_e2e_s": 0.2889614982297644,
+          "p95_tpot_s": 0.027109353222961846,
+          "p95_ttft_s": 0.1085223834728822,
+          "requests": 8,
+          "requests_per_s": 4.479778174798664,
+          "wall_s": 1.7858027089387178
+        }
+      ],
+      "wall_s": 1.4164613339817151
+    },
+    "candidate": {
+      "VLLM_METAL_DECODE_PIPELINE": 0,
+      "async_scheduling": false,
+      "speculative_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 5,
+        "prompt_lookup_max": 5,
+        "prompt_lookup_min": 1
+      }
+    },
+    "constraints": [
+      0.37145813947542694,
+      2.0208832140700816,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 20.54798817313813,
+      "p95_e2e_s": 0.5071557647897862,
+      "p95_tpot_s": 0.06054343486598337,
+      "p95_ttft_s": 0.11867466889088969,
+      "requests": 8,
+      "requests_per_s": 2.6948181210672955,
+      "wall_s": 2.968660458922386
+    },
+    "reasons": [],
+    "speculation_counters": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total": 0.0,
+      "vllm:spec_decode_num_accepted_tokens_total": 0.0,
+      "vllm:spec_decode_num_draft_tokens_total": 51.0,
+      "vllm:spec_decode_num_drafts_total": 11.0
+    },
+    "status": "effective"
+  },
+  {
+    "experiment": "c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b",
+    "acceptance_availability": "unavailable: runtime exposed no acceptance counter",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b/attempts/1796809534212345000-18f6c3abb7b242e48cb72093d8041e08",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 27.151936715852152,
+      "p95_e2e_s": 0.42402155711315564,
+      "p95_tpot_s": 0.0454352883076007,
+      "p95_ttft_s": 0.1144781220529694,
+      "requests": 8,
+      "requests_per_s": 3.560909733226511,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 36.90831731779403,
+          "p95_e2e_s": 0.33011219549225634,
+          "p95_tpot_s": 0.031976384591377735,
+          "p95_ttft_s": 0.10655081697041166,
+          "requests": 8,
+          "requests_per_s": 4.840435058071348,
+          "wall_s": 1.6527440000791103
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 17.39555611391027,
+          "p95_e2e_s": 0.517930918734055,
+          "p95_tpot_s": 0.058894192023823656,
+          "p95_ttft_s": 0.12240542713552713,
+          "requests": 8,
+          "requests_per_s": 2.2813844083816748,
+          "wall_s": 3.5066427080892026
+        }
+      ],
+      "wall_s": 2.5796933540841565
+    },
+    "candidate": {
+      "additional_config": {
+        "k_quant": "q8_0",
+        "turboquant": true,
+        "v_quant": "q3_0"
+      }
+    },
+    "constraints": [
+      -0.6273438974451506,
+      -0.8272168535159584,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 53.157533897477556,
+      "p95_e2e_s": 0.1476317748427391,
+      "p95_tpot_s": 0.012393980905956899,
+      "p95_ttft_s": 0.054108782997354866,
+      "requests": 8,
+      "requests_per_s": 6.971479855406892,
+      "wall_s": 1.1475325420033187
+    },
+    "reasons": [],
+    "speculation_counters": {},
+    "status": "effective"
+  },
+  {
+    "experiment": "c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b",
+    "acceptance_availability": "unavailable: runtime exposed no acceptance counter",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b/attempts/1796809560934788000-813c1ebaa7684da9b135bd16c053c10c",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 27.151936715852152,
+      "p95_e2e_s": 0.42402155711315564,
+      "p95_tpot_s": 0.0454352883076007,
+      "p95_ttft_s": 0.1144781220529694,
+      "requests": 8,
+      "requests_per_s": 3.560909733226511,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 36.90831731779403,
+          "p95_e2e_s": 0.33011219549225634,
+          "p95_tpot_s": 0.031976384591377735,
+          "p95_ttft_s": 0.10655081697041166,
+          "requests": 8,
+          "requests_per_s": 4.840435058071348,
+          "wall_s": 1.6527440000791103
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 17.39555611391027,
+          "p95_e2e_s": 0.517930918734055,
+          "p95_tpot_s": 0.058894192023823656,
+          "p95_ttft_s": 0.12240542713552713,
+          "requests": 8,
+          "requests_per_s": 2.2813844083816748,
+          "wall_s": 3.5066427080892026
+        }
+      ],
+      "wall_s": 2.5796933540841565
+    },
+    "candidate": {
+      "additional_config": {
+        "k_quant": "q8_0",
+        "turboquant": true,
+        "v_quant": "q4_0"
+      }
+    },
+    "constraints": [
+      -0.3070831964797617,
+      -0.5537408231994043,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 36.34047719766005,
+      "p95_e2e_s": 0.2969516399316489,
+      "p95_tpot_s": 0.02481944318860769,
+      "p95_ttft_s": 0.09077162661124019,
+      "requests": 8,
+      "requests_per_s": 4.765964222643942,
+      "wall_s": 1.6785690421238542
+    },
+    "reasons": [],
+    "speculation_counters": {},
+    "status": "effective"
+  },
+  {
+    "experiment": "c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b",
+    "acceptance_availability": "unavailable: runtime exposed no acceptance counter",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b/attempts/1796809635601808000-d2ea6c61aa514b1b82a39c1334fbfd57",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 44.690874139409615,
+      "p95_e2e_s": 0.2635614582221023,
+      "p95_tpot_s": 0.025692404396942856,
+      "p95_ttft_s": 0.09859069581725631,
+      "requests": 8,
+      "requests_per_s": 5.861098247791425,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 53.95944767527037,
+          "p95_e2e_s": 0.19023358131526036,
+          "p95_tpot_s": 0.011758535021605591,
+          "p95_ttft_s": 0.09473034153925253,
+          "requests": 8,
+          "requests_per_s": 7.076648875445294,
+          "wall_s": 1.1304785839747638
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 35.42230060354887,
+          "p95_e2e_s": 0.3368893351289443,
+          "p95_tpot_s": 0.03962627377228012,
+          "p95_ttft_s": 0.1024510500952601,
+          "requests": 8,
+          "requests_per_s": 4.645547620137557,
+          "wall_s": 1.7220789999701083
+        }
+      ],
+      "wall_s": 1.426278791972436
+    },
+    "candidate": {
+      "additional_config": {
+        "k_quant": "q5_0",
+        "turboquant": true,
+        "v_quant": "q3_0"
+      }
+    },
+    "constraints": [
+      0.5140268599763843,
+      1.1307054314677663,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 17.66470649651891,
+      "p95_e2e_s": 0.5527831500396132,
+      "p95_tpot_s": 0.05731218603572675,
+      "p95_ttft_s": 0.15912803119281305,
+      "requests": 8,
+      "requests_per_s": 2.316682819215595,
+      "wall_s": 3.4532133331522346
+    },
+    "reasons": [],
+    "speculation_counters": {},
+    "status": "effective"
+  },
+  {
+    "experiment": "c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b",
+    "acceptance_availability": "unavailable: runtime exposed no acceptance counter",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b/attempts/1796809662676200000-5213e0645ec64b0ea2b7d5446367a353",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 44.690874139409615,
+      "p95_e2e_s": 0.2635614582221023,
+      "p95_tpot_s": 0.025692404396942856,
+      "p95_ttft_s": 0.09859069581725631,
+      "requests": 8,
+      "requests_per_s": 5.861098247791425,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 53.95944767527037,
+          "p95_e2e_s": 0.19023358131526036,
+          "p95_tpot_s": 0.011758535021605591,
+          "p95_ttft_s": 0.09473034153925253,
+          "requests": 8,
+          "requests_per_s": 7.076648875445294,
+          "wall_s": 1.1304785839747638
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 35.42230060354887,
+          "p95_e2e_s": 0.3368893351289443,
+          "p95_tpot_s": 0.03962627377228012,
+          "p95_ttft_s": 0.1024510500952601,
+          "requests": 8,
+          "requests_per_s": 4.645547620137557,
+          "wall_s": 1.7220789999701083
+        }
+      ],
+      "wall_s": 1.426278791972436
+    },
+    "candidate": {
+      "additional_config": {
+        "k_quant": "q5_0",
+        "turboquant": true,
+        "v_quant": "q4_0"
+      }
+    },
+    "constraints": [
+      0.4640041393971085,
+      0.023433764727817857,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 31.373694646627285,
+      "p95_e2e_s": 0.34061821475625037,
+      "p95_tpot_s": 0.028863714596567055,
+      "p95_ttft_s": 0.15419625636423007,
+      "requests": 8,
+      "requests_per_s": 4.11458290447571,
+      "wall_s": 1.94430400012061
+    },
+    "reasons": [],
+    "speculation_counters": {},
+    "status": "effective"
+  },
+  {
+    "experiment": "c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b",
+    "acceptance_availability": "unavailable: runtime exposed no acceptance counter",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b/attempts/1796809735282392000-e95a281ad8d2411c84b8fd8048a50a14",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 52.93340935015263,
+      "p95_e2e_s": 0.22763201267225666,
+      "p95_tpot_s": 0.016233747467465164,
+      "p95_ttft_s": 0.08288791449740529,
+      "requests": 8,
+      "requests_per_s": 6.942086472151166,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 71.52766883009232,
+          "p95_e2e_s": 0.1100488584022969,
+          "p95_tpot_s": 0.00899707140800144,
+          "p95_ttft_s": 0.04324432896682993,
+          "requests": 8,
+          "requests_per_s": 9.380677879356371,
+          "wall_s": 0.8528168329503387
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 34.33914987021294,
+          "p95_e2e_s": 0.34521516694221643,
+          "p95_tpot_s": 0.02347042352692889,
+          "p95_ttft_s": 0.12253150002798065,
+          "requests": 8,
+          "requests_per_s": 4.50349506494596,
+          "wall_s": 1.7763980829622597
+        }
+      ],
+      "wall_s": 1.3146074579562992
+    },
+    "candidate": {
+      "additional_config": {
+        "k_quant": "q4_0",
+        "turboquant": true,
+        "v_quant": "q3_0"
+      }
+    },
+    "constraints": [
+      0.7738266555755328,
+      1.20019321286569,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 22.781144532242408,
+      "p95_e2e_s": 0.40142126446589826,
+      "p95_tpot_s": 0.03734075574403895,
+      "p95_ttft_s": 0.15531758361030368,
+      "requests": 8,
+      "requests_per_s": 2.9876910861957255,
+      "wall_s": 2.677652999991551
+    },
+    "reasons": [],
+    "speculation_counters": {},
+    "status": "effective"
+  },
+  {
+    "experiment": "c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b",
+    "acceptance_availability": "unavailable: runtime exposed no acceptance counter",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c18debed0504b1e058d7dafa3bdaa41d72a648f917a0bd94e0a71c0475aaa15b/attempts/1796809761676325000-29c12f1f25e44208817875c8046abc49",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 52.93340935015263,
+      "p95_e2e_s": 0.22763201267225666,
+      "p95_tpot_s": 0.016233747467465164,
+      "p95_ttft_s": 0.08288791449740529,
+      "requests": 8,
+      "requests_per_s": 6.942086472151166,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 71.52766883009232,
+          "p95_e2e_s": 0.1100488584022969,
+          "p95_tpot_s": 0.00899707140800144,
+          "p95_ttft_s": 0.04324432896682993,
+          "requests": 8,
+          "requests_per_s": 9.380677879356371,
+          "wall_s": 0.8528168329503387
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 34.33914987021294,
+          "p95_e2e_s": 0.34521516694221643,
+          "p95_tpot_s": 0.02347042352692889,
+          "p95_ttft_s": 0.12253150002798065,
+          "requests": 8,
+          "requests_per_s": 4.50349506494596,
+          "wall_s": 1.7763980829622597
+        }
+      ],
+      "wall_s": 1.3146074579562992
+    },
+    "candidate": {
+      "additional_config": {
+        "k_quant": "q4_0",
+        "turboquant": true,
+        "v_quant": "q4_0"
+      }
+    },
+    "constraints": [
+      -0.4233921916238399,
+      -0.32466214438144725,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 52.566122599566924,
+      "p95_e2e_s": 0.14996646062936633,
+      "p95_tpot_s": 0.01258663895007755,
+      "p95_ttft_s": 0.05608261016895994,
+      "requests": 8,
+      "requests_per_s": 6.89391771797599,
+      "wall_s": 1.1604432091116905
+    },
+    "reasons": [],
+    "speculation_counters": {},
+    "status": "effective"
+  },
+  {
+    "experiment": "c27445b8b92dd9c17bb6da49a851949cfd64aa9bc9f9f08faabec60c8d08eb9d",
+    "acceptance_availability": "available",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c27445b8b92dd9c17bb6da49a851949cfd64aa9bc9f9f08faabec60c8d08eb9d/attempts/1796809897260840000-d1333b63e97f455b8e72de5575d52f4c",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 34.8860199626299,
+      "p95_e2e_s": 0.3892399100994225,
+      "p95_tpot_s": 0.039070473523350385,
+      "p95_ttft_s": 0.11604166686302049,
+      "requests": 8,
+      "requests_per_s": 4.575215732803921,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 22.413193308328744,
+          "p95_e2e_s": 0.5305949290166608,
+          "p95_tpot_s": 0.05030997198939856,
+          "p95_ttft_s": 0.1743604896473698,
+          "requests": 8,
+          "requests_per_s": 2.9394351879775398,
+          "wall_s": 2.721611292101443
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 47.358846616931054,
+          "p95_e2e_s": 0.24788489118218418,
+          "p95_tpot_s": 0.027830975057302216,
+          "p95_ttft_s": 0.05772284407867118,
+          "requests": 8,
+          "requests_per_s": 6.2109962776303025,
+          "wall_s": 1.2880381250288337
+        }
+      ],
+      "wall_s": 2.0048247085651383
+    },
+    "candidate": {
+      "VLLM_METAL_DECODE_PIPELINE": 0,
+      "async_scheduling": false,
+      "speculative_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 1,
+        "prompt_lookup_max": 5,
+        "prompt_lookup_min": 1
+      }
+    },
+    "constraints": [
+      -0.7078724594302426,
+      -0.6839703211876341,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 51.34808363114292,
+      "p95_e2e_s": 0.16218870447482914,
+      "p95_tpot_s": 0.016254476550966502,
+      "p95_ttft_s": 0.04550313343061134,
+      "requests": 8,
+      "requests_per_s": 6.734174902444973,
+      "wall_s": 1.187970332801342
+    },
+    "reasons": [],
+    "speculation_counters": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total": 0.0,
+      "vllm:spec_decode_num_accepted_tokens_total": 0.0,
+      "vllm:spec_decode_num_draft_tokens_total": 11.0,
+      "vllm:spec_decode_num_drafts_total": 11.0
+    },
+    "status": "effective"
+  },
+  {
+    "experiment": "c27445b8b92dd9c17bb6da49a851949cfd64aa9bc9f9f08faabec60c8d08eb9d",
+    "acceptance_availability": "available",
+    "accuracy_noninferior": true,
+    "attempt": "/Users/maorblumberg/work/confiron_metal/runs/c27445b8b92dd9c17bb6da49a851949cfd64aa9bc9f9f08faabec60c8d08eb9d/attempts/1796809929154974000-4881f437bbd44992b849c4fe880a9018",
+    "baseline_metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 34.8860199626299,
+      "p95_e2e_s": 0.3892399100994225,
+      "p95_tpot_s": 0.039070473523350385,
+      "p95_ttft_s": 0.11604166686302049,
+      "requests": 8,
+      "requests_per_s": 4.575215732803921,
+      "restart_count": 2,
+      "restart_metrics": [
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 22.413193308328744,
+          "p95_e2e_s": 0.5305949290166608,
+          "p95_tpot_s": 0.05030997198939856,
+          "p95_ttft_s": 0.1743604896473698,
+          "requests": 8,
+          "requests_per_s": 2.9394351879775398,
+          "wall_s": 2.721611292101443
+        },
+        {
+          "accuracy": 1.0,
+          "accuracy_n": 8,
+          "complete": true,
+          "output_tokens_per_s": 47.358846616931054,
+          "p95_e2e_s": 0.24788489118218418,
+          "p95_tpot_s": 0.027830975057302216,
+          "p95_ttft_s": 0.05772284407867118,
+          "requests": 8,
+          "requests_per_s": 6.2109962776303025,
+          "wall_s": 1.2880381250288337
+        }
+      ],
+      "wall_s": 2.0048247085651383
+    },
+    "candidate": {
+      "VLLM_METAL_DECODE_PIPELINE": 0,
+      "async_scheduling": false,
+      "speculative_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 2,
+        "prompt_lookup_max": 5,
+        "prompt_lookup_min": 1
+      }
+    },
+    "constraints": [
+      0.2344799842396302,
+      0.6392563817871552,
+      0.0
+    ],
+    "fallback_availability": "unavailable: runtime exposed no fallback counter",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_n": 8,
+      "complete": true,
+      "output_tokens_per_s": 17.645428497518,
+      "p95_e2e_s": 0.5743774045608007,
+      "p95_tpot_s": 0.06795357041493323,
+      "p95_ttft_s": 0.154855281766504,
+      "requests": 8,
+      "requests_per_s": 2.3141545570515407,
+      "wall_s": 3.4569860408082604
+    },
+    "reasons": [],
+    "speculation_counters": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total": 0.0,
+      "vllm:spec_decode_num_accepted_tokens_total": 0.0,
+      "vllm:spec_decode_num_draft_tokens_total": 21.0,
+      "vllm:spec_decode_num_drafts_total": 11.0
+    },
+    "status": "effective"
+  }
+]

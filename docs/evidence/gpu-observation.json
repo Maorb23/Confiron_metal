@@ -1,0 +1,8 @@
+{
+  "status": "available",
+  "scope": "system device counters; not attributed to one process",
+  "collector": "ioreg -r -c IOAccelerator -l",
+  "statistics": [
+    "|   \"PerformanceStatistics\" = {\"In use system memory (driver)\"=0,\"Alloc system memory\"=25722716160,\"Tiler Utilization %\"=3,\"recoveryCount\"=0,\"lastRecoveryTime\"=0,\"Renderer Utilization %\"=11,\"TiledSceneBytes\"=851968,\"Device Utilization %\"=11,\"SplitSceneCount\"=0,\"Allocated PB Size\"=124387328,\"In use system memory\"=665567232}"
+  ]
+}

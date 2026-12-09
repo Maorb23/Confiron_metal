@@ -1,0 +1,26 @@
+{
+  "model": "/Users/maorblumberg/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "dataset": "scored_train.jsonl",
+  "heldout": "scored_heldout.jsonl",
+  "context": 512,
+  "workload": {
+    "concurrency": 1,
+    "warmup": 1
+  },
+  "generation": {
+    "max_tokens": 32,
+    "temperature": 0.0,
+    "seed": 0
+  },
+  "optimization": {
+    "trials": 3,
+    "repeats": 2,
+    "startup_trials": 2,
+    "baseline_interval": 2,
+    "accuracy_margin": 0.0
+  },
+  "headroom_bytes": 1073741824,
+  "accuracy_metric": "field_accuracy"
+}

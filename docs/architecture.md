@@ -1,0 +1,12 @@
+# Architecture and reproducibility contract
+
+`capabilities` inspects the selected installed packages and source; `spaces` defines provisional domains and eligibility. `adapter` controls fresh server process groups and captures normalized settings after vLLM's platform checks. Worker cache alignment can change later; retain logs and worker evidence when making kernel-size claims. `benchmark` owns deterministic waves, streamed measurements, dataset manifests and scoring. `optimization` owns serial Optuna ask/tell, constraints, noisy acquisition and independent restart replication. `storage`, `telemetry` and `reporting` preserve evidence.
+
+No agent is needed to execute a campaign. An optional agent may propose a JSON configuration but must submit it through `config.load`, `spaces.gates`, capability probes and the same runner. It cannot approve a capability or mutate a resolved configuration.
+
+The experiment directory hash scopes SQLite, rejected configurations, baseline conditions and immutable artifacts. Invocation budgets are append-only and may change on resume; model/workload/runtime identities may not. Optuna execution is serial even when the workload has multiple concurrent requests. Interrupted RUNNING trials become FAIL on resume. Deterministic orchestration means frozen request ordering and seeded proposals within a run; restarting an Optuna sampler can restart its RNG stream, so exact uninterrupted-versus-resumed proposal equivalence is not asserted. Completed effective candidates are deduplicated.
+
+Server E2E is measured from client dispatch to stream completion. TTFT starts at dispatch and ends at the first nonempty content or reasoning delta. TPOT uses `(last_content_arrival-first_content_arrival)/(completion_tokens-1)` with authoritative server usage; role-only chunks do not count as tokens. It is an average within-request decode token time. SSE coalescing and hidden tokens can limit precision; raw events are retained. Empty, incomplete, single-token or missing-usage streams are failed rather than assigned an invented TPOT. Throughput uses total completed output tokens over measured wave wall time. Warmup and priming are excluded.
+
+The memory preflight reserves explicit OS headroom and estimates dense KV requirements conservatively, counting hybrid layers as full attention. Actual engine allocation/profile, memory pressure, compression and swap remain authoritative. A candidate that starts but produces pressure or swapping is evidence, not automatically a memory-safe optimum.
+

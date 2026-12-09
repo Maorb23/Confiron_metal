@@ -1,0 +1,1658 @@
+[
+  {
+    "experiment": "309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd",
+    "concurrency": 1,
+    "trials": [
+      {
+        "number": 0,
+        "state": "COMPLETE",
+        "value": 0.19649077598005532,
+        "params": {
+          "candidate": 1
+        },
+        "user_attrs": {
+          "baseline_metrics": {
+            "p95_e2e_s": 0.4875858103914652,
+            "p95_ttft_s": 0.12236751113086938,
+            "p95_tpot_s": 0.028449381277508408,
+            "requests": 8,
+            "wall_s": 3.116607687436044,
+            "requests_per_s": 3.56706496468922,
+            "output_tokens_per_s": 57.07303943502752,
+            "accuracy_n": 0,
+            "accuracy": null,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "p95_e2e_s": 0.1869303268380463,
+                "p95_ttft_s": 0.03697597448481247,
+                "p95_tpot_s": 0.010003182107272248,
+                "requests": 8,
+                "wall_s": 1.4663040419109166,
+                "requests_per_s": 5.455894392526015,
+                "output_tokens_per_s": 87.29431028041624,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              },
+              {
+                "p95_e2e_s": 0.7882412939448841,
+                "p95_ttft_s": 0.2077590477769263,
+                "p95_tpot_s": 0.04689558044774457,
+                "requests": 8,
+                "wall_s": 4.766911332961172,
+                "requests_per_s": 1.6782355368524247,
+                "output_tokens_per_s": 26.851768589638795,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              }
+            ],
+            "complete": true
+          },
+          "candidate_config": {
+            "max_num_batched_tokens": 1024
+          },
+          "constraints": [
+            -0.7381782821579778,
+            -0.7349484370261431
+          ],
+          "effective_id": "f5e49b8b85dd7a22b0a926b518a4b9b53eb1951e7040da2e8bc4e6e1e494506c",
+          "evidence": {
+            "status": "complete",
+            "metrics": {
+              "p95_e2e_s": 0.19649077598005532,
+              "p95_ttft_s": 0.044275223085423934,
+              "p95_tpot_s": 0.010385491100993627,
+              "requests": 8,
+              "wall_s": 1.525543291005306,
+              "requests_per_s": 5.259800047255127,
+              "output_tokens_per_s": 84.15680075608203,
+              "accuracy_n": 0,
+              "accuracy": null,
+              "restart_count": 2,
+              "restart_metrics": [
+                {
+                  "p95_e2e_s": 0.18254591855220498,
+                  "p95_ttft_s": 0.040592129016295074,
+                  "p95_tpot_s": 0.00969539125682786,
+                  "requests": 8,
+                  "wall_s": 1.4420196660794318,
+                  "requests_per_s": 5.547774547174123,
+                  "output_tokens_per_s": 88.76439275478597,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                {
+                  "p95_e2e_s": 0.2104356334079057,
+                  "p95_ttft_s": 0.04795831715455279,
+                  "p95_tpot_s": 0.011075590945159395,
+                  "requests": 8,
+                  "wall_s": 1.6090669159311801,
+                  "requests_per_s": 4.971825547336131,
+                  "output_tokens_per_s": 79.5492087573781,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                }
+              ],
+              "complete": true
+            },
+            "replicas": [
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796808771580456000-f71924e846584d129c7da7b907ae2689",
+                "candidate": {
+                  "max_num_batched_tokens": 1024
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 0.18254591855220498,
+                  "p95_ttft_s": 0.040592129016295074,
+                  "p95_tpot_s": 0.00969539125682786,
+                  "requests": 8,
+                  "wall_s": 1.4420196660794318,
+                  "requests_per_s": 5.547774547174123,
+                  "output_tokens_per_s": 88.76439275478597,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 1024,
+                    "max_num_seqs": 1,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "2000",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 11456,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              },
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796808794898805000-965686906d83438081486e670c49a2cb",
+                "candidate": {
+                  "max_num_batched_tokens": 1024
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 0.2104356334079057,
+                  "p95_ttft_s": 0.04795831715455279,
+                  "p95_tpot_s": 0.011075590945159395,
+                  "requests": 8,
+                  "wall_s": 1.6090669159311801,
+                  "requests_per_s": 4.971825547336131,
+                  "output_tokens_per_s": 79.5492087573781,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 1024,
+                    "max_num_seqs": 1,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "2000",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 11600,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "number": 1,
+        "state": "COMPLETE",
+        "value": 0.8439631555054798,
+        "params": {
+          "candidate": 2
+        },
+        "user_attrs": {
+          "baseline_metrics": {
+            "p95_e2e_s": 0.4875858103914652,
+            "p95_ttft_s": 0.12236751113086938,
+            "p95_tpot_s": 0.028449381277508408,
+            "requests": 8,
+            "wall_s": 3.116607687436044,
+            "requests_per_s": 3.56706496468922,
+            "output_tokens_per_s": 57.07303943502752,
+            "accuracy_n": 0,
+            "accuracy": null,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "p95_e2e_s": 0.1869303268380463,
+                "p95_ttft_s": 0.03697597448481247,
+                "p95_tpot_s": 0.010003182107272248,
+                "requests": 8,
+                "wall_s": 1.4663040419109166,
+                "requests_per_s": 5.455894392526015,
+                "output_tokens_per_s": 87.29431028041624,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              },
+              {
+                "p95_e2e_s": 0.7882412939448841,
+                "p95_ttft_s": 0.2077590477769263,
+                "p95_tpot_s": 0.04689558044774457,
+                "requests": 8,
+                "wall_s": 4.766911332961172,
+                "requests_per_s": 1.6782355368524247,
+                "output_tokens_per_s": 26.851768589638795,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              }
+            ],
+            "complete": true
+          },
+          "candidate_config": {
+            "MLX_MAX_OPS_PER_BUFFER": 256
+          },
+          "constraints": [
+            0.053126722115119346,
+            0.6457162679753919
+          ],
+          "effective_id": "b134402f02f7949e9e98662b063d3d7573b53589a67802e35264a37f3252fb0c",
+          "evidence": {
+            "status": "complete",
+            "metrics": {
+              "p95_e2e_s": 0.8439631555054798,
+              "p95_ttft_s": 0.1411052470037248,
+              "p95_tpot_s": 0.049664547709980966,
+              "requests": 8,
+              "wall_s": 3.6432231875369325,
+              "requests_per_s": 2.199010068431439,
+              "output_tokens_per_s": 35.184161094903025,
+              "accuracy_n": 0,
+              "accuracy": null,
+              "restart_count": 2,
+              "restart_metrics": [
+                {
+                  "p95_e2e_s": 1.1244059709017158,
+                  "p95_ttft_s": 0.15252541231457142,
+                  "p95_tpot_s": 0.0664883798601416,
+                  "requests": 8,
+                  "wall_s": 3.505284917075187,
+                  "requests_per_s": 2.2822681149340656,
+                  "output_tokens_per_s": 36.51628983894505,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                {
+                  "p95_e2e_s": 0.5635203401092439,
+                  "p95_ttft_s": 0.12968508169287815,
+                  "p95_tpot_s": 0.03284071555982033,
+                  "requests": 8,
+                  "wall_s": 3.781161457998678,
+                  "requests_per_s": 2.1157520219288126,
+                  "output_tokens_per_s": 33.852032350861,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                }
+              ],
+              "complete": true
+            },
+            "replicas": [
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796808818921557000-eaf503c087b14b1c9e4e45e000d384c8",
+                "candidate": {
+                  "MLX_MAX_OPS_PER_BUFFER": 256
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 1.1244059709017158,
+                  "p95_ttft_s": 0.15252541231457142,
+                  "p95_tpot_s": 0.0664883798601416,
+                  "requests": 8,
+                  "wall_s": 3.505284917075187,
+                  "requests_per_s": 2.2822681149340656,
+                  "output_tokens_per_s": 36.51628983894505,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 512,
+                    "max_num_seqs": 1,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "256",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 11760,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5190, kv_cache_tensors=[KVCacheTensor(size=34693447680, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              },
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796808847857377000-4430a49c0f714a42b82bf29c32e49491",
+                "candidate": {
+                  "MLX_MAX_OPS_PER_BUFFER": 256
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 0.5635203401092439,
+                  "p95_ttft_s": 0.12968508169287815,
+                  "p95_tpot_s": 0.03284071555982033,
+                  "requests": 8,
+                  "wall_s": 3.781161457998678,
+                  "requests_per_s": 2.1157520219288126,
+                  "output_tokens_per_s": 33.852032350861,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 512,
+                    "max_num_seqs": 1,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "256",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 11962,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5190, kv_cache_tensors=[KVCacheTensor(size=34693447680, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "number": 2,
+        "state": "PRUNED",
+        "value": null,
+        "params": {
+          "candidate": 1
+        },
+        "user_attrs": {
+          "candidate_config": {
+            "max_num_batched_tokens": 1024
+          },
+          "effective_id": "f5e49b8b85dd7a22b0a926b518a4b9b53eb1951e7040da2e8bc4e6e1e494506c",
+          "skip": "duplicate or rejected effective configuration within this experiment"
+        }
+      }
+    ],
+    "validation": [
+      {
+        "baseline": {
+          "metrics": {
+            "accuracy": null,
+            "accuracy_n": 0,
+            "complete": true,
+            "output_tokens_per_s": 66.98366052369755,
+            "p95_e2e_s": 0.30548547324724495,
+            "p95_tpot_s": 0.016218362900738914,
+            "p95_ttft_s": 0.07911839394364506,
+            "requests": 8,
+            "requests_per_s": 4.186478782731097,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 45.55241128671755,
+                "p95_e2e_s": 0.42626357560511674,
+                "p95_tpot_s": 0.02257867567706853,
+                "p95_ttft_s": 0.11967205225955695,
+                "requests": 8,
+                "requests_per_s": 2.847025705419847,
+                "wall_s": 2.809950041817501
+              },
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 88.41490976067755,
+                "p95_e2e_s": 0.1847073708893731,
+                "p95_tpot_s": 0.009858050124409299,
+                "p95_ttft_s": 0.038564735627733174,
+                "requests": 8,
+                "requests_per_s": 5.525931860042347,
+                "wall_s": 1.4477196249645203
+              }
+            ],
+            "wall_s": 2.1288348333910108
+          },
+          "replicas": [
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796808939456319000-b7669224db294315aed8944ec07ea6f9",
+              "baseline": true,
+              "candidate": {},
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 45.55241128671755,
+                "p95_e2e_s": 0.42626357560511674,
+                "p95_tpot_s": 0.02257867567706853,
+                "p95_ttft_s": 0.11967205225955695,
+                "requests": 8,
+                "requests_per_s": 2.847025705419847,
+                "wall_s": 2.809950041817501
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 512,
+                  "max_num_seqs": 1,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "2000",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5190, kv_cache_tensors=[KVCacheTensor(size=34693447680, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 12509
+                }
+              },
+              "status": "complete"
+            },
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796808964828095000-c0b9101d8b214faa80ae9ebd0c5385f5",
+              "baseline": true,
+              "candidate": {},
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 88.41490976067755,
+                "p95_e2e_s": 0.1847073708893731,
+                "p95_tpot_s": 0.009858050124409299,
+                "p95_ttft_s": 0.038564735627733174,
+                "requests": 8,
+                "requests_per_s": 5.525931860042347,
+                "wall_s": 1.4477196249645203
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 512,
+                  "max_num_seqs": 1,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "2000",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5190, kv_cache_tensors=[KVCacheTensor(size=34693447680, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34693447680, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5782241280, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 12757
+                }
+              },
+              "status": "complete"
+            }
+          ],
+          "status": "complete"
+        },
+        "candidate": {
+          "metrics": {
+            "accuracy": null,
+            "accuracy_n": 0,
+            "complete": true,
+            "output_tokens_per_s": 53.87410971211795,
+            "p95_e2e_s": 0.542032431293046,
+            "p95_tpot_s": 0.03088342641092216,
+            "p95_ttft_s": 0.10331978209433143,
+            "requests": 8,
+            "requests_per_s": 3.367131857007372,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 22.10911882177933,
+                "p95_e2e_s": 0.892055143334437,
+                "p95_tpot_s": 0.05156935904485484,
+                "p95_ttft_s": 0.16599943751934912,
+                "requests": 8,
+                "requests_per_s": 1.381819926361208,
+                "wall_s": 5.789466375019401
+              },
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 85.63910060245657,
+                "p95_e2e_s": 0.19200971925165505,
+                "p95_tpot_s": 0.01019749377698948,
+                "p95_ttft_s": 0.040640126669313756,
+                "requests": 8,
+                "requests_per_s": 5.352443787653535,
+                "wall_s": 1.494644375052303
+              }
+            ],
+            "wall_s": 3.642055375035852
+          },
+          "replicas": [
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796808990042368000-51f0e9975c4f407d9041c0027fc33d43",
+              "baseline": false,
+              "candidate": {
+                "max_num_batched_tokens": 1024
+              },
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 22.10911882177933,
+                "p95_e2e_s": 0.892055143334437,
+                "p95_tpot_s": 0.05156935904485484,
+                "p95_ttft_s": 0.16599943751934912,
+                "requests": 8,
+                "requests_per_s": 1.381819926361208,
+                "wall_s": 5.789466375019401
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 1024,
+                  "max_num_seqs": 1,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "2000",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 12908
+                }
+              },
+              "status": "complete"
+            },
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/309a70f52331ea3462369a2b1734e573c14efdb4f4fcb99e42bbcfa94a06d9dd/attempts/1796809018257729000-e5eadfe5de594e66917cbb11cd7dc607",
+              "baseline": false,
+              "candidate": {
+                "max_num_batched_tokens": 1024
+              },
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 85.63910060245657,
+                "p95_e2e_s": 0.19200971925165505,
+                "p95_tpot_s": 0.01019749377698948,
+                "p95_ttft_s": 0.040640126669313756,
+                "requests": 8,
+                "requests_per_s": 5.352443787653535,
+                "wall_s": 1.494644375052303
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 1024,
+                  "max_num_seqs": 1,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "2000",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 13116
+                }
+              },
+              "status": "complete"
+            }
+          ],
+          "status": "complete"
+        },
+        "constraints": [
+          0.2058882637067264,
+          0.8042258827193404
+        ],
+        "trial": 0
+      }
+    ]
+  },
+  {
+    "experiment": "6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5",
+    "concurrency": 2,
+    "trials": [
+      {
+        "number": 0,
+        "state": "COMPLETE",
+        "value": 0.3780997634050436,
+        "params": {
+          "candidate": 1
+        },
+        "user_attrs": {
+          "baseline_metrics": {
+            "p95_e2e_s": 0.5819426044996362,
+            "p95_ttft_s": 0.1788458663620986,
+            "p95_tpot_s": 0.03467534769093618,
+            "requests": 8,
+            "wall_s": 2.0305933750933036,
+            "requests_per_s": 3.946711223601351,
+            "output_tokens_per_s": 63.147379577621614,
+            "accuracy_n": 0,
+            "accuracy": null,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "p95_e2e_s": 0.6408569568302482,
+                "p95_ttft_s": 0.15733070605201646,
+                "p95_tpot_s": 0.0380006280184413,
+                "requests": 8,
+                "wall_s": 2.1159647500608116,
+                "requests_per_s": 3.780781319617959,
+                "output_tokens_per_s": 60.49250111388734,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              },
+              {
+                "p95_e2e_s": 0.5230282521690242,
+                "p95_ttft_s": 0.2003610266721807,
+                "p95_tpot_s": 0.03135006736343106,
+                "requests": 8,
+                "wall_s": 1.9452220001257956,
+                "requests_per_s": 4.112641127584743,
+                "output_tokens_per_s": 65.80225804135588,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              }
+            ],
+            "complete": true
+          },
+          "candidate_config": {
+            "MLX_MAX_OPS_PER_BUFFER": 256
+          },
+          "constraints": [
+            -0.4994964700360015,
+            -0.485850156487839
+          ],
+          "effective_id": "b134402f02f7949e9e98662b063d3d7573b53589a67802e35264a37f3252fb0c",
+          "evidence": {
+            "status": "complete",
+            "metrics": {
+              "p95_e2e_s": 0.3780997634050436,
+              "p95_ttft_s": 0.10739757406990974,
+              "p95_tpot_s": 0.021295859358118226,
+              "requests": 8,
+              "wall_s": 1.362986771040596,
+              "requests_per_s": 6.261817726989865,
+              "output_tokens_per_s": 100.18908363183785,
+              "accuracy_n": 0,
+              "accuracy": null,
+              "restart_count": 2,
+              "restart_metrics": [
+                {
+                  "p95_e2e_s": 0.26049373964779077,
+                  "p95_ttft_s": 0.07529235001420602,
+                  "p95_tpot_s": 0.01355263928649947,
+                  "requests": 8,
+                  "wall_s": 1.0218087499961257,
+                  "requests_per_s": 7.829253762047284,
+                  "output_tokens_per_s": 125.26806019275655,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                {
+                  "p95_e2e_s": 0.49570578716229646,
+                  "p95_ttft_s": 0.13950279812561348,
+                  "p95_tpot_s": 0.02903907942973698,
+                  "requests": 8,
+                  "wall_s": 1.7041647920850664,
+                  "requests_per_s": 4.694381691932446,
+                  "output_tokens_per_s": 75.11010707091914,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                }
+              ],
+              "complete": true
+            },
+            "replicas": [
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809217422406000-441e596c17784ab78e405c85ab5f997f",
+                "candidate": {
+                  "MLX_MAX_OPS_PER_BUFFER": 256
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 0.26049373964779077,
+                  "p95_ttft_s": 0.07529235001420602,
+                  "p95_tpot_s": 0.01355263928649947,
+                  "requests": 8,
+                  "wall_s": 1.0218087499961257,
+                  "requests_per_s": 7.829253762047284,
+                  "output_tokens_per_s": 125.26806019275655,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 1024,
+                    "max_num_seqs": 2,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "256",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 14244,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              },
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809239185712000-f63f6be8f35e4a32b52aac7ca63c21a7",
+                "candidate": {
+                  "MLX_MAX_OPS_PER_BUFFER": 256
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 0.49570578716229646,
+                  "p95_ttft_s": 0.13950279812561348,
+                  "p95_tpot_s": 0.02903907942973698,
+                  "requests": 8,
+                  "wall_s": 1.7041647920850664,
+                  "requests_per_s": 4.694381691932446,
+                  "output_tokens_per_s": 75.11010707091914,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 1024,
+                    "max_num_seqs": 2,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "256",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 14361,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "number": 1,
+        "state": "COMPLETE",
+        "value": 0.3883108219830319,
+        "params": {
+          "candidate": 0
+        },
+        "user_attrs": {
+          "baseline_metrics": {
+            "p95_e2e_s": 0.5819426044996362,
+            "p95_ttft_s": 0.1788458663620986,
+            "p95_tpot_s": 0.03467534769093618,
+            "requests": 8,
+            "wall_s": 2.0305933750933036,
+            "requests_per_s": 3.946711223601351,
+            "output_tokens_per_s": 63.147379577621614,
+            "accuracy_n": 0,
+            "accuracy": null,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "p95_e2e_s": 0.6408569568302482,
+                "p95_ttft_s": 0.15733070605201646,
+                "p95_tpot_s": 0.0380006280184413,
+                "requests": 8,
+                "wall_s": 2.1159647500608116,
+                "requests_per_s": 3.780781319617959,
+                "output_tokens_per_s": 60.49250111388734,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              },
+              {
+                "p95_e2e_s": 0.5230282521690242,
+                "p95_ttft_s": 0.2003610266721807,
+                "p95_tpot_s": 0.03135006736343106,
+                "requests": 8,
+                "wall_s": 1.9452220001257956,
+                "requests_per_s": 4.112641127584743,
+                "output_tokens_per_s": 65.80225804135588,
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true
+              }
+            ],
+            "complete": true
+          },
+          "candidate_config": {
+            "max_num_batched_tokens": 256
+          },
+          "constraints": [
+            -0.48584050594119743,
+            -0.47562851814859675
+          ],
+          "effective_id": "780c8d68c0ebcbf37abff6ce45d44da97ca851dbb31bc56703187dace569d38f",
+          "evidence": {
+            "status": "complete",
+            "metrics": {
+              "p95_e2e_s": 0.3883108219830319,
+              "p95_ttft_s": 0.1098398867994547,
+              "p95_tpot_s": 0.021650298221502454,
+              "requests": 8,
+              "wall_s": 1.3750274585327134,
+              "requests_per_s": 6.229736787333424,
+              "output_tokens_per_s": 99.67578859733479,
+              "accuracy_n": 0,
+              "accuracy": null,
+              "restart_count": 2,
+              "restart_metrics": [
+                {
+                  "p95_e2e_s": 0.26119588530855253,
+                  "p95_ttft_s": 0.0703457462019287,
+                  "p95_tpot_s": 0.013781850193627179,
+                  "requests": 8,
+                  "wall_s": 1.0215581250377,
+                  "requests_per_s": 7.831174559650989,
+                  "output_tokens_per_s": 125.29879295441583,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                {
+                  "p95_e2e_s": 0.5154257586575113,
+                  "p95_ttft_s": 0.14933402739698068,
+                  "p95_tpot_s": 0.029518746249377725,
+                  "requests": 8,
+                  "wall_s": 1.7284967920277268,
+                  "requests_per_s": 4.628299015015859,
+                  "output_tokens_per_s": 74.05278424025374,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                }
+              ],
+              "complete": true
+            },
+            "replicas": [
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809261436788000-69a25c8a68c0467c8af472d15b624e82",
+                "candidate": {
+                  "max_num_batched_tokens": 256
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 0.26119588530855253,
+                  "p95_ttft_s": 0.0703457462019287,
+                  "p95_tpot_s": 0.013781850193627179,
+                  "requests": 8,
+                  "wall_s": 1.0215581250377,
+                  "requests_per_s": 7.831174559650989,
+                  "output_tokens_per_s": 125.29879295441583,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 256,
+                    "max_num_seqs": 2,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "2000",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 14498,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5228, kv_cache_tensors=[KVCacheTensor(size=34947465216, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34947465216, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34947465216, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34947465216, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              },
+              {
+                "status": "complete",
+                "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809284006067000-a4e69c8f5de94f19848c537b5f5861bc",
+                "candidate": {
+                  "max_num_batched_tokens": 256
+                },
+                "baseline": false,
+                "heldout": false,
+                "metrics": {
+                  "p95_e2e_s": 0.5154257586575113,
+                  "p95_ttft_s": 0.14933402739698068,
+                  "p95_tpot_s": 0.029518746249377725,
+                  "requests": 8,
+                  "wall_s": 1.7284967920277268,
+                  "requests_per_s": 4.628299015015859,
+                  "output_tokens_per_s": 74.05278424025374,
+                  "accuracy": null,
+                  "accuracy_n": 0,
+                  "complete": true
+                },
+                "resolved": {
+                  "engine": {
+                    "additional_config": {},
+                    "async_scheduling": true,
+                    "block_size": 544,
+                    "enable_chunked_prefill": true,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align",
+                    "max_num_batched_tokens": 256,
+                    "max_num_seqs": 2,
+                    "speculative_config": null,
+                    "kernel_block_size": 32
+                  },
+                  "env": {
+                    "MLX_MAX_MB_PER_BUFFER": null,
+                    "MLX_MAX_OPS_PER_BUFFER": "2000",
+                    "VLLM_METAL_COMPILED_MLP": "False",
+                    "VLLM_METAL_DECODE_PIPELINE": "True",
+                    "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                    "VLLM_METAL_DISABLE_NAX": "False",
+                    "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                    "VLLM_METAL_GGUF_FAST_QMV": "None",
+                    "VLLM_METAL_MLA_KERNEL": "False",
+                    "VLLM_METAL_NATIVE_SAMPLING": "True",
+                    "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                  },
+                  "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                  "worker_evidence": {
+                    "pid": 14625,
+                    "engine": {
+                      "block_size": 544,
+                      "mamba_block_size": 544,
+                      "mamba_cache_mode": "align",
+                      "enable_prefix_caching": true,
+                      "gpu_memory_utilization": 0.92,
+                      "kernel_block_size": 32
+                    },
+                    "kv_cache_config": "KVCacheConfig(num_blocks=5228, kv_cache_tensors=[KVCacheTensor(size=34947465216, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34947465216, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34947465216, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34947465216, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5824577536, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)"
+                  }
+                },
+                "phase": "optimize"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "number": 2,
+        "state": "PRUNED",
+        "value": null,
+        "params": {
+          "candidate": 1
+        },
+        "user_attrs": {
+          "candidate_config": {
+            "MLX_MAX_OPS_PER_BUFFER": 256
+          },
+          "effective_id": "b134402f02f7949e9e98662b063d3d7573b53589a67802e35264a37f3252fb0c",
+          "skip": "duplicate or rejected effective configuration within this experiment"
+        }
+      }
+    ],
+    "validation": [
+      {
+        "baseline": {
+          "metrics": {
+            "accuracy": null,
+            "accuracy_n": 0,
+            "complete": true,
+            "output_tokens_per_s": 95.50410485736876,
+            "p95_e2e_s": 0.4204861898964737,
+            "p95_tpot_s": 0.023066610493309173,
+            "p95_ttft_s": 0.11488654271815904,
+            "requests": 8,
+            "requests_per_s": 5.969006553585547,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 118.06185787031896,
+                "p95_e2e_s": 0.3387489774497226,
+                "p95_tpot_s": 0.017710985005833207,
+                "p95_ttft_s": 0.07890568980947137,
+                "requests": 8,
+                "requests_per_s": 7.378866116894935,
+                "wall_s": 1.0841774160508066
+              },
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 72.94635184441856,
+                "p95_e2e_s": 0.5022234023432247,
+                "p95_tpot_s": 0.02842223598078514,
+                "p95_ttft_s": 0.1508673956268467,
+                "requests": 8,
+                "requests_per_s": 4.55914699027616,
+                "wall_s": 1.7547142079565674
+              }
+            ],
+            "wall_s": 1.419445812003687
+          },
+          "replicas": [
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809356147276000-7d942619c64d48a1bfbd5fcd876f5074",
+              "baseline": true,
+              "candidate": {},
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 118.06185787031896,
+                "p95_e2e_s": 0.3387489774497226,
+                "p95_tpot_s": 0.017710985005833207,
+                "p95_ttft_s": 0.07890568980947137,
+                "requests": 8,
+                "requests_per_s": 7.378866116894935,
+                "wall_s": 1.0841774160508066
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 1024,
+                  "max_num_seqs": 2,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "2000",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 15049
+                }
+              },
+              "status": "complete"
+            },
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809379597149000-cf2a35df8e7347a785801f06827194d5",
+              "baseline": true,
+              "candidate": {},
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 72.94635184441856,
+                "p95_e2e_s": 0.5022234023432247,
+                "p95_tpot_s": 0.02842223598078514,
+                "p95_ttft_s": 0.1508673956268467,
+                "requests": 8,
+                "requests_per_s": 4.55914699027616,
+                "wall_s": 1.7547142079565674
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 1024,
+                  "max_num_seqs": 2,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "2000",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 15189
+                }
+              },
+              "status": "complete"
+            }
+          ],
+          "status": "complete"
+        },
+        "candidate": {
+          "metrics": {
+            "accuracy": null,
+            "accuracy_n": 0,
+            "complete": true,
+            "output_tokens_per_s": 97.38777716675692,
+            "p95_e2e_s": 0.3998020032187924,
+            "p95_tpot_s": 0.022014428249870738,
+            "p95_ttft_s": 0.10490676742047073,
+            "requests": 8,
+            "requests_per_s": 6.0867360729223075,
+            "restart_count": 2,
+            "restart_metrics": [
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 120.45740880265313,
+                "p95_e2e_s": 0.312172319018282,
+                "p95_tpot_s": 0.016955474845599384,
+                "p95_ttft_s": 0.07146162488497794,
+                "requests": 8,
+                "requests_per_s": 7.528588050165821,
+                "wall_s": 1.0626162497792393
+              },
+              {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 74.3181455308607,
+                "p95_e2e_s": 0.48743168741930276,
+                "p95_tpot_s": 0.027073381654142088,
+                "p95_ttft_s": 0.1383519099559635,
+                "requests": 8,
+                "requests_per_s": 4.644884095678794,
+                "wall_s": 1.7223249999806285
+              }
+            ],
+            "wall_s": 1.392470624879934
+          },
+          "replicas": [
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809403247894000-745d9f0bf88a4e0d9689d7d61700e5a0",
+              "baseline": false,
+              "candidate": {
+                "MLX_MAX_OPS_PER_BUFFER": 256
+              },
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 120.45740880265313,
+                "p95_e2e_s": 0.312172319018282,
+                "p95_tpot_s": 0.016955474845599384,
+                "p95_ttft_s": 0.07146162488497794,
+                "requests": 8,
+                "requests_per_s": 7.528588050165821,
+                "wall_s": 1.0626162497792393
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 1024,
+                  "max_num_seqs": 2,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "256",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 15329
+                }
+              },
+              "status": "complete"
+            },
+            {
+              "attempt": "/Users/maorblumberg/work/confiron_metal/runs/6bc2b3906be1700e450ece3351b40c11add407061303feb63b2eaedf24d0bcb5/attempts/1796809425731917000-9c6523fd6b834b6893c133c5a3b76b60",
+              "baseline": false,
+              "candidate": {
+                "MLX_MAX_OPS_PER_BUFFER": 256
+              },
+              "heldout": true,
+              "metrics": {
+                "accuracy": null,
+                "accuracy_n": 0,
+                "complete": true,
+                "output_tokens_per_s": 74.3181455308607,
+                "p95_e2e_s": 0.48743168741930276,
+                "p95_tpot_s": 0.027073381654142088,
+                "p95_ttft_s": 0.1383519099559635,
+                "requests": 8,
+                "requests_per_s": 4.644884095678794,
+                "wall_s": 1.7223249999806285
+              },
+              "phase": "validate",
+              "resolved": {
+                "engine": {
+                  "additional_config": {},
+                  "async_scheduling": true,
+                  "block_size": 544,
+                  "enable_chunked_prefill": true,
+                  "enable_prefix_caching": true,
+                  "gpu_memory_utilization": 0.92,
+                  "kernel_block_size": 32,
+                  "mamba_block_size": 544,
+                  "mamba_cache_mode": "align",
+                  "max_num_batched_tokens": 1024,
+                  "max_num_seqs": 2,
+                  "speculative_config": null
+                },
+                "env": {
+                  "MLX_MAX_MB_PER_BUFFER": null,
+                  "MLX_MAX_OPS_PER_BUFFER": "256",
+                  "VLLM_METAL_COMPILED_MLP": "False",
+                  "VLLM_METAL_DECODE_PIPELINE": "True",
+                  "VLLM_METAL_DISABLE_GQA_DECODE": "False",
+                  "VLLM_METAL_DISABLE_NAX": "False",
+                  "VLLM_METAL_GDN_LAZY_KERNELS": "True",
+                  "VLLM_METAL_GGUF_FAST_QMV": "None",
+                  "VLLM_METAL_MLA_KERNEL": "False",
+                  "VLLM_METAL_NATIVE_SAMPLING": "True",
+                  "VLLM_METAL_NAX_GQA_PREFILL": "True"
+                },
+                "stage": "EngineArgs.create_engine_config after platform normalization; worker changes remain in logs",
+                "worker_evidence": {
+                  "engine": {
+                    "block_size": 544,
+                    "enable_prefix_caching": true,
+                    "gpu_memory_utilization": 0.92,
+                    "kernel_block_size": 32,
+                    "mamba_block_size": 544,
+                    "mamba_cache_mode": "align"
+                  },
+                  "kv_cache_config": "KVCacheConfig(num_blocks=5167, kv_cache_tensors=[KVCacheTensor(size=34539700224, layers=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False), KVCacheTensor(size=34539700224, layers=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], layer_stride=5756616704, block_stride=1114112, offset=0, host_resident=False)], kv_cache_groups=[KVCacheGroupSpec(layer_names=['layers.0.linear_attn', 'layers.4.linear_attn', 'layers.8.linear_attn', 'layers.12.linear_attn', 'layers.16.linear_attn', 'layers.20.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.1.linear_attn', 'layers.5.linear_attn', 'layers.9.linear_attn', 'layers.13.linear_attn', 'layers.17.linear_attn', 'layers.21.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.2.linear_attn', 'layers.6.linear_attn', 'layers.10.linear_attn', 'layers.14.linear_attn', 'layers.18.linear_attn', 'layers.22.linear_attn'], kv_cache_spec=MambaSpec(block_size=544, dcp_sharded=False, block_stride_alignment=None, is_draft=False, shapes=((3, 6144), (16, 128, 128)), dtypes=(torch.bfloat16, torch.float32), page_size_padded=1114112, mamba_type=<MambaAttentionBackendEnum.GDN_ATTN: 'vllm.v1.attention.backends.gdn_attn.GDNAttentionBackend'>, mamba_cache_mode='align', num_speculative_blocks=0, num_prefill_checkpoint_blocks=0, prefill_checkpoint_alignment=None, num_heads=1, tokens_per_state=-1, tp_replicated=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>), KVCacheGroupSpec(layer_names=['layers.3.self_attn', 'layers.7.self_attn', 'layers.11.self_attn', 'layers.15.self_attn', 'layers.19.self_attn', 'layers.23.self_attn'], kv_cache_spec=FullAttentionSpec(block_size=544, dcp_sharded=True, block_stride_alignment=None, is_draft=False, max_tp_shards=None, num_kv_heads=2, head_size=256, dtype=torch.bfloat16, head_size_v=256, kv_quant_mode=<KVQuantMode.NONE: 0>, page_size_padded=None, num_head_slots=None, state_content_bytes=None, tokens_per_state=1, sliding_window=None, attention_chunk_size=None, non_causal=False), is_eagle_group=False, host_resident=False, enable_kv_transfer=True, role=<KVCacheGroupRole.DEFAULT: 'default'>)], prefix_cache_retention_interval=0, kv_cache_layout='LBNHC', hash_block_size=544, cache_hit_alignment_tokens=544, hisparse_host_num_blocks=None, hisparse_host_block_stride=None, hisparse_shared_host_pool=False, kv_tp_replicas=1)",
+                  "pid": 15462
+                }
+              },
+              "status": "complete"
+            }
+          ],
+          "status": "complete"
+        },
+        "constraints": [
+          -0.18686635581132263,
+          -0.1456149482275966
+        ],
+        "trial": 0
+      }
+    ]
+  }
+]

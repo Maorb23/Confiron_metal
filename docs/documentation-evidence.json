@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://docs.vllm.ai/projects/vllm-metal/en/latest/configuration/",
+    "inspected": "2026-12-09",
+    "version": "latest; may differ from installed 0.33.0",
+    "evidence": [
+      "Initialization-time environment controls must be established before worker startup.",
+      "Current documentation advertises GGUF_FAST_QMV; inspected installation does not.",
+      "Hybrid block alignment and backend normalization require worker-side evidence."
+    ]
+  },
+  {
+    "url": "https://docs.vllm.ai/projects/vllm-metal/en/latest/installation/",
+    "inspected": "2026-12-09",
+    "version": "latest; may differ from installed 0.33.0",
+    "evidence": [
+      "Supported installation through Homebrew or the official script.",
+      "Python 3.12, Apple Silicon and macOS 15+ are the documented default route.",
+      "Direct pip installation of vllm-metal is unsupported."
+    ]
+  },
+  {
+    "url": "https://docs.vllm.ai/projects/vllm-metal/en/latest/turboquant/",
+    "inspected": "2026-12-09",
+    "version": "latest; may differ from installed 0.33.0",
+    "evidence": [
+      "Canonical K/V choices and architecture/head-dimension gates are provisional until locally executed.",
+      "Quality must be compared against an uncompressed cache baseline."
+    ]
+  },
+  {
+    "url": "https://docs.vllm.ai/projects/vllm-metal/en/latest/speculative_decoding/",
+    "inspected": "2026-12-09",
+    "version": "latest; may differ from installed 0.33.0",
+    "evidence": [
+      "Method support must be checked against installed proposer and scheduler implementation.",
+      "Synchronous scheduling and pipeline restrictions are enforced by installed source and probes."
+    ],
+    "retrieved_html_sha256": "94aedfe7eb2709bd9cf7f10a76d619d3b2d6976c4431d2ded5a099d74369b65c"
+  }
+]
