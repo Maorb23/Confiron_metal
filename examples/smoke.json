@@ -1,5 +1,5 @@
 {
-  "model": "/Users/maorblumberg/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17",
+  "model": "~/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17",
   "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
   "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
   "dataset": "train.jsonl",

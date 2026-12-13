@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .datasets import canonical
 
-SCORER_VERSION = "scorers-v4.2"
+SCORER_VERSION = "scorers-v4.3"
 
 
 @dataclass(frozen=True)
@@ -67,10 +67,10 @@ def gpqa_score(text, reference):
     if matches and matches[-1].end() != len(text):
         return {"accuracy": 0.0, "predicted": None}
     matches = [m.group(1).strip("()<>").upper() for m in matches]
-    if not matches and re.fullmatch(rf"\s*{answer}[.\s]*", text):
-        matches = re.findall("[ABCD]", text)
+    if not matches and re.fullmatch(rf"\s*{answer}[.\s]*", text, flags=re.I):
+        matches = [letter.upper() for letter in re.findall("[ABCD]", text, flags=re.I)]
     predicted = matches[0] if len(set(matches)) == 1 else None
-    return {"accuracy": float(predicted == reference["answer"]), "predicted": predicted}
+    return {"accuracy": float(predicted == reference["answer"].upper()), "predicted": predicted}
 
 
 def _reject_constant(value):

@@ -2,15 +2,23 @@
 
 import argparse
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
 p = argparse.ArgumentParser()
 p.add_argument("--runtime", required=True)
-p.add_argument("--extra", action="append", choices=["notebook", "botorch", "dev"], default=[])
+p.add_argument(
+    "--extra", action="append",
+    choices=["notebook", "gp", "botorch", "dev", "datasets", "wandb"], default=[],
+)
 args = p.parse_args()
 root = Path(__file__).resolve().parents[1]
 runtime = Path(args.runtime).expanduser().absolute()
+if shutil.which("uv") is None:
+    p.error("uv is required. Install it and make sure it is on PATH.")
+if not runtime.is_file():
+    p.error(f"No runtime Python at {runtime}. Pass the Python from your vLLM Metal installation.")
 info = json.loads(
     subprocess.check_output(
         [
@@ -29,21 +37,12 @@ site = subprocess.check_output(
     [str(python), "-c", "import site; print(site.getsitepackages()[0])"], text=True
 ).strip()
 Path(site, "metal-runtime.pth").write_text(info["site"] + "\n")
-command = [
-    "uv",
-    "sync",
-    "--locked",
-    "--inexact",
-    "--no-install-package",
-    "torch",
-    "--no-install-package",
-    "torchvision",
-    "--no-install-package",
-    "torchaudio",
-]
-for extra in args.extra:
-    command += ["--extra", extra]
-subprocess.run(command, cwd=root, check=True)
+extras = f"[{','.join(args.extra)}]" if args.extra else ""
+subprocess.run(
+    ["uv", "pip", "install", "--python", str(python), "-e", "." + extras],
+    cwd=root,
+    check=True,
+)
 subprocess.run(
     [
         str(python),

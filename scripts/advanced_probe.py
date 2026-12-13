@@ -10,7 +10,7 @@ from confiron_metal.capabilities import inspect
 from confiron_metal.cli import effect
 from confiron_metal.config import identity, load
 from confiron_metal.optimization import constraints, evaluate, replicate
-from confiron_metal.spaces import advanced, gates
+from confiron_metal.spaces import advanced
 from confiron_metal.storage import append, immutable
 
 
@@ -48,7 +48,7 @@ async def run(args):
     for key in ("dataset", "heldout"):
         immutable(
             root / (key + ".json"),
-            [json.loads(x) for x in Path(config[key]).read_text().splitlines() if x.strip()],
+            [json.loads(x) for x in Path(config[key]).read_text().split("\n") if x.strip()],
         )
     candidates = [
         c
@@ -73,10 +73,6 @@ async def run(args):
             baseline = await replicate(config, manifest, root, baseline=True)
             if baseline["status"] != "complete":
                 raise RuntimeError("Uncompressed nonspeculative baseline failed")
-        reasons = gates(config, manifest, candidate)
-        if reasons:
-            append(root / "exclusions.jsonl", {"candidate": candidate, "reasons": reasons})
-            continue
         config["_phase"] = "doctor"
         evidence = await evaluate(config, manifest, root, candidate)
         status, reasons = effect(candidate, evidence)

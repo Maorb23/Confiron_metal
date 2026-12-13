@@ -7,7 +7,7 @@ from .capabilities import inspect
 from .config import identity, load
 from .optimization import evaluate, optimize, replicate, validate
 from .reporting import report
-from .spaces import DOMAINS, ENV_KEYS, gates, provisional
+from .spaces import DOMAINS, ENV_KEYS, provisional
 from .storage import append, immutable
 
 
@@ -84,6 +84,12 @@ async def run(args):
         print(json.dumps(report(args.output), indent=2))
         return
     config = load(args.config, args.concurrency)
+    model = Path(config["model"])
+    if not (model / "config.json").is_file():
+        raise SystemExit(
+            f"No model config.json at {model}. Prepare a local model snapshot "
+            f"and set 'model' in {args.config}. See the README setup instructions."
+        )
     manifest = inspect(config)
     root = Path(args.output).resolve() / identity(config, manifest)
     config["_phase"] = args.command
@@ -94,53 +100,59 @@ async def run(args):
     for key in ("dataset", "heldout"):
         immutable(
             root / (key + ".json"),
-            [json.loads(x) for x in Path(config[key]).read_text().splitlines() if x.strip()],
+            [json.loads(x) for x in Path(config[key]).read_text().split("\n") if x.strip()],
         )
-    if args.command == "doctor":
-        exclusions = [
-            {"candidate": c, "reasons": gates(config, manifest, c)}
-            for c in provisional(config, manifest)
-        ]
-        immutable(root / "provisional-space.json", exclusions)
-        result = {
-            "root": str(root),
-            "packages": manifest["packages"],
-            "hardware": manifest["hardware"],
-        }
-        if args.probe:
-            candidates = (
-                [json.loads(Path(args.candidate_file).read_text())]
-                if args.candidate_file
-                else (
-                    [{args.parameter: json.loads(args.value)}]
-                    if args.parameter
-                    else [
-                        c for c in provisional(config, manifest) if not gates(config, manifest, c)
-                    ]
+    from contextlib import nullcontext
+
+    from .wandb_tracking import tracking
+
+    context = (tracking(config, manifest, root)
+               if args.command in {"baseline", "optimize", "validate"} else nullcontext())
+    with context:
+        if args.command == "doctor":
+            exclusions = [
+                {"candidate": c, "reasons": []}
+                for c in provisional(config, manifest)
+            ]
+            immutable(root / "provisional-space.json", exclusions)
+            result = {
+                "space": {
+                    "candidates": len(exclusions),
+                    "eligible": sum(not row["reasons"] for row in exclusions),
+                    "plan": str(root / "provisional-space.json"),
+                },
+                "root": str(root),
+                "packages": manifest["packages"],
+                "hardware": manifest["hardware"],
+            }
+            if args.probe:
+                candidates = (
+                    [json.loads(Path(args.candidate_file).read_text())]
+                    if args.candidate_file
+                    else (
+                        [{args.parameter: json.loads(args.value)}]
+                        if args.parameter
+                        else provisional(config, manifest)
+                    )
                 )
-            )
-            for candidate in candidates:
-                reasons = gates(config, manifest, candidate)
-                if reasons:
-                    append(root / "exclusions.jsonl", {"candidate": candidate, "reasons": reasons})
-                    continue
-                evidence = await evaluate(config, manifest, root, candidate)
-                status, reasons = effect(candidate, evidence)
-                append(
-                    root / "probes.jsonl", {**evidence, "status": status, "effect_reasons": reasons}
-                )
-            result["probed"] = len(candidates)
-    elif args.command == "baseline":
-        result = await replicate(config, manifest, root, baseline=True)
-    elif args.command == "optimize":
-        result = await optimize(config, manifest, root)
-    elif args.command == "validate":
-        result = await validate(config, manifest, root, args.finalists)
-    else:
-        result = report(args.output)
-    print(json.dumps({"root": str(root), "result": summary(result)}, indent=2))
-    if isinstance(result, dict) and result.get("status") == "failed":
-        raise SystemExit(1)
+                for candidate in candidates:
+                    evidence = await evaluate(config, manifest, root, candidate)
+                    status, reasons = effect(candidate, evidence)
+                    append(
+                        root / "probes.jsonl", {**evidence, "status": status, "effect_reasons": reasons}
+                    )
+                result["probed"] = len(candidates)
+        elif args.command == "baseline":
+            result = await replicate(config, manifest, root, baseline=True)
+        elif args.command == "optimize":
+            result = await optimize(config, manifest, root)
+        elif args.command == "validate":
+            result = await validate(config, manifest, root, args.finalists)
+        else:
+            result = report(args.output)
+        print(json.dumps({"root": str(root), "result": summary(result)}, indent=2))
+        if isinstance(result, dict) and result.get("status") == "failed":
+            raise SystemExit(1)
 
 
 def summary(result):

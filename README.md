@@ -1,65 +1,59 @@
 # Confiron Metal
 
-Standalone local optimization of **vLLM Metal on Apple Silicon**. The first experiment uses client concurrency **1** and engine `max_num_seqs=1`. Each other concurrency is a separate experiment and Optuna study. This repository has no hosted remote and contains no publishing or remote orchestration code.
+Confiron Metal benchmarks and tunes **vLLM Metal on Apple Silicon**. If you serve models from a Mac, use it to see how engine settings affect response time and output throughput on your own workload. It runs settings against a baseline, checks for regressions, and saves the measurements locally so you can inspect the tradeoffs.
 
-## Install
+## Run your first local benchmark
 
-Use the [supported Metal installation route](https://docs.vllm.ai/projects/vllm-metal/en/latest/installation/): Apple Silicon, macOS 15+, Python 3.12, and the Homebrew distribution or official installation script. Direct `pip install vllm-metal` is unsupported. This checkout was developed against vllm-metal **0.33.0**, vLLM **0.33.0+cpu**, MLX **0.32.4**. `doctor` inspects the selected environment again; documentation for `latest` is not proof of installed support.
+Use an Apple Silicon Mac with macOS 15 or later, Homebrew, and a local checkout. Run these commands from the checkout root. Homebrew supplies the Python 3.12 Metal runtime, and the installer creates a separate `.venv` for Confiron Metal. [vLLM Metal installation guide](https://docs.vllm.ai/projects/vllm-metal/en/latest/installation/) · [Homebrew formula](https://github.com/vllm-project/vllm-metal/blob/main/Formula/vllm-metal.rb)
 
 ```sh
+brew install uv
 brew tap vllm-project/vllm-metal https://github.com/vllm-project/vllm-metal
 brew install vllm-project/vllm-metal/vllm-metal
-# Requires uv on PATH. Does not modify the Homebrew environment.
-python3 scripts/install.py --runtime /opt/homebrew/opt/vllm-metal/libexec/bin/python
+METAL_PYTHON="$(brew --prefix vllm-metal)/libexec/bin/python"
+"$METAL_PYTHON" scripts/install.py --runtime "$METAL_PYTHON"
 source .venv/bin/activate
-confiron-metal doctor --config examples/smoke.json
 ```
 
-The installer makes an isolated optimizer environment and adds the selected supported runtime's site-packages through a `.pth` file. Engine processes launch with the original supported interpreter, recorded in `installation.json`; set `runtime_python` explicitly to select another runtime. Capability inspection runs in that interpreter and records optimizer dependencies separately. The application and optional extras use an Apple Silicon macOS-only `uv.lock` (including no Linux CUDA dependencies); `docs/inspected-runtime.freeze.txt` records the complete observed runtime, including development wheels that must come through the supported distribution. A freeze inventory is evidence, not a promise that PyPI can recreate those wheels. `installation.json` records the runtime path and versions. Use `--extra notebook` or `--extra botorch` to opt in; the core environment does not install BoTorch. Move the checkout and rerun the installer to update editable paths.
-
-## Run
-
-Edit `examples/smoke.json` to use a locally cached model snapshot and its immutable model/tokenizer commit. The supplied path points to the inspected machine's cached Qwen3.5-0.8B snapshot. Remote model downloading is deliberately separate from measurement. Train and held-out JSONL files have immutable content identities and disjoint prompts. Each row has `id`, `messages`, and optional `task` / `reference` for the extracted accuracy scorers.
+Download the pinned Qwen3.5-0.8B model once. The cache location below matches the example configs. The small synthetic prompt sets are included in the checkout, and W&B is off by default. [Pinned model snapshot](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) · [Hugging Face CLI guide](https://huggingface.co/docs/huggingface_hub/guides/cli)
 
 ```sh
-confiron-metal doctor --config examples/smoke.json
-# Small targeted execution probes first; each launches a fresh engine.
-confiron-metal doctor --probe --parameter max_num_batched_tokens --value 256
-confiron-metal doctor --probe --parameter max_num_batched_tokens --value 1024
-confiron-metal baseline
-confiron-metal optimize
-confiron-metal validate --finalists 2
-confiron-metal report
+uvx --from huggingface-hub hf download Qwen/Qwen3.5-0.8B \
+  --revision 2fc06364715b967f1860aea9cf38778875588b17 \
+  --cache-dir "$HOME/.cache/huggingface/hub"
+
+confiron-metal doctor --config examples/smoke.json --output runs/quickstart
+confiron-metal baseline --config examples/smoke.json --output runs/quickstart
 ```
 
-`doctor --probe` without a parameter executes all provisionally eligible candidates and can take a long time. Unsupported/inactive cases are recorded with exclusion reasons. Acceptance, successful execution, normalization and effective dispatch are distinct evidence states. Conditional environment switches stay excluded until a dispatch witness proves their path. MLX buffer values each need their own execution probe. Unset `MLX_MAX_MB_PER_BUFFER` is JSON `null`, which removes any inherited override and permits the plugin default.
+`doctor` checks the chosen runtime and records its capabilities. The baseline starts two independent engines and measures eight prompts per restart, one request at a time. Look for `result.status: complete` in the final JSON. Under `result.metrics`, a value of `0.30` for `p95_e2e_s` would mean a 300 ms mean of the two restart-level p95 response times. `output_tokens_per_s` is measured output throughput. The `root` field points to the study directory and `result.attempts` points to the individual measurements.
 
-Set `workload.concurrency` in JSON or pass `--concurrency`. Run the same workflow separately with `1`, `2`, `4`, and `8`. The notebook exposes the same field. Engine `max_num_seqs` defaults to client concurrency; `spaces.capacity=true` allows locally probed larger values. Changing capacity, schedule, prefix mode, context, model/tokenizer, datasets, generation, runtime source, seed or constraints changes experiment identity. Memory admission and capability gates are evaluated for each condition. `memory_settle_timeout_s` (default 30) allows a bounded wait for available unified memory to recover between engine restarts. A persistent availability shortfall is recorded as a transient failure; statically infeasible configurations remain rejected.
+If the model is elsewhere, set `model` in both example configs to its local directory. For different model or tokenizer assets, update their pinned revisions too. If the runtime moves or is upgraded, rerun the installer with its Python. It records the selected executable in `installation.json`. If a benchmark fails, check the attempt directory for engine logs and memory admission details. Free unified memory or choose a smaller model or context if the machine cannot admit the run.
 
-Wave scheduling starts up to `concurrency` requests in fixed dataset order and waits for that wave before starting the next. It deliberately includes neither adaptive refill nor a load-dependent arrival process. Generation seeds are frozen; changing concurrency may still change floating-point behavior. Compilation warmup uses dedicated prompts and is saved separately. Fresh workloads reset prefix cache after warmup; reuse workloads explicitly prime the measured prompts. Full traces include text and reasoning, server token usage, finish status and SSE event times.
+## Tune settings and compare
 
-## Optimization and evidence
-
-The default minimizes p95 E2E latency, with 10% p95 TTFT and TPOT regression limits against the corresponding interleaved baseline. Configure `optimization.objective` as `p95_ttft_s` or `p95_tpot_s` for dedicated studies. `accuracy_margin` enables a score-drop constraint; missing scores fail the constraint. It is a point-estimate admission rule, not a statistical confidence claim. Use a sufficiently sized, representative scored workload for accuracy claims; the tiny synthetic smoke dataset establishes plumbing only.
-
-Seeded random exploration and TPE operate over validated complete discrete configurations. This preserves conditional branch validity and never crosses independent per-setting probes into an untested combination. To test an interaction, save the complete candidate as a JSON object and run `doctor --probe --candidate-file candidate.json`. `sampler="botorch"` optionally fits a noisy scalar qLogNEI GP over one-hot verified choices, with no continuous rounding. Quality and latency limits remain post-evaluation feasibility constraints; this acquisition is not a constrained or multiobjective acquisition. The report separately computes the three-metric latency Pareto frontier.
-
-Trials replicate across fresh processes, interleave engine-default baseline restarts, and resume from SQLite. Finalists use held-out prompts and independent restarts. The candidate list is frozen when a study starts; to expand it after probing new combinations, start a new experiment with a distinct top-level `campaign_tag` in the configuration. Requests, outputs, scores, logs, telemetry, requested/resolved configuration, launch arguments, package/source hashes and failures are append-only artifacts. Only complete measured runs contribute successful metrics. Averages of restart p95 values are labeled as such in study evidence; they are not pooled-request quantiles. Failure classes distinguish configuration, OOM, crash, timeout, accuracy and transient failures. Rejections are scoped to experiment identity; transient failures can be retried.
-
-Configure `telemetry.gpu=true` for raw accessible IOAccelerator counters and `telemetry.power=true` to try unprivileged powermetrics; permission failures remain explicit unavailable values. Telemetry includes unified memory, `vm_stat` compression counters, pressure, swap and thermal availability. GPU utilization and power explicitly report unavailable unless an accessible collector is configured. No CUDA or NVML packages are imported by this project.
-
-## Advanced spaces
-
-Both are opt-in, separately gated branches. See [advanced spaces](docs/advanced.md). TurboQuant starts with K `q8_0/q5_0/q4_0` and V `q3_0/q4_0`; MLA is excluded and supported head dimensions are checked. Every pair needs local execution and accuracy comparison against the uncompressed baseline. `examples/scored.json` supplies a small extraction/scorer smoke fixture; `examples/turboquant.json` and `examples/speculative.json` opt into the advanced branches with an explicit quality constraint. These synthetic fixtures are not a representative quality evaluation. Speculation starts with n-gram widths `1,2,3,5`; draft/MTP pairs must be explicit, pinned and validated. Synchronous scheduling and decode-pipeline restrictions are enforced. Prometheus snapshots preserve whatever acceptance, fallback and cache counters the selected runtime exposes; absent metrics must not be treated as zero.
-
-Open [the campaign notebook](notebooks/metal_campaign.ipynb) and select `.venv/bin/python` as its kernel after installing the notebook extra.
-
-Run all six canonical compression pairs explicitly with `.venv/bin/python scripts/advanced_probe.py --space turboquant`. For verified n-gram widths use `--space speculative`. The runner interleaves scored uncompressed baselines and writes `advanced_comparison.jsonl`, raw acceptance/fallback counters where available, memory telemetry, and an execution/accuracy outcome for each candidate. Repeat with `--concurrency 2` (or another level) to establish separate evidence.
-
-## Development
+The [small tuning config](examples/tune.json) uses the same model, prompts and generation settings. It makes four seeded proposals across two settings: how many tokens the engine can batch and how many operations MLX can put in a command buffer. Optimization measures and refreshes its own baseline under the same configuration. Repeat the command with the same settings to make additional proposals in the saved study.
 
 ```sh
-.venv/bin/python -m pytest -q
+confiron-metal optimize --config examples/tune.json --output runs/quickstart
+confiron-metal validate --config examples/tune.json --output runs/quickstart --finalists 2
+confiron-metal report --output runs/quickstart
 ```
 
-See [provenance](docs/PROVENANCE.md), [architecture](docs/architecture.md), and [on-device evidence](docs/ON_DEVICE.md). Source attribution and Apache-2.0 licensing are preserved. The original Confiron checkout is never a runtime dependency. Any future hosted repository must be created **private**.
+Open the JSON path printed by `report`. In the tuning study’s `trials`, compare each candidate with its `baseline_metrics`. A `baseline_ratios.p95_e2e_s` of `0.95` would mean a 5% lower p95 response time. Look for `feasible: true`, then check `validation` for the paired results on held-out prompts. The example minimizes p95 end-to-end latency and allows up to 10% regression in p95 time to first token and p95 time per output token. The Markdown report gives a per-restart overview. The JSON also includes failures and held-out results.
+
+By default, commands save to `runs/<study-id>/`. The quickstart uses `runs/quickstart/<study-id>/` so its report groups only those runs. Each study holds its own `optuna.sqlite` once optimization starts, plus per-attempt metrics, request traces and logs. Changing concurrency, measurement settings, or the runtime can create a separate study. Keep the same config and output directory across optimization and validation.
+
+The saved [smoke results](docs/results/SUMMARY.md) show why held-out checks matter. With Qwen3.5-0.8B on an M4 Pro, vLLM Metal 0.33.0, vLLM 0.33.0+cpu and MLX 0.32.4, the concurrency-2 finalist lowered held-out E2E p95 from 420.5 to 399.8 ms. The concurrency-1 finalist regressed from 305.5 to 542.0 ms. Those are means from two independent restarts on eight held-out prompts with a 512-token context and 16-token output cap. Treat them as workflow evidence from that machine and workload.
+
+## Bring your own workload
+
+- Prepare [ShareGPT](docs/sharegpt.md) for conversational latency or [GPQA Diamond](docs/gpqa.md) for scored answers. Preparation takes local model/tokenizer files and produces a config plus separate training and held-out workload files.
+- Use the [campaign notebook](notebooks/metal_campaign.ipynb) or [terminal campaign runner](experiments/README.md) to select a prepared workload, request counts, search dimensions and run controls.
+- For the notebook, run `uv pip install --python .venv/bin/python -e '.[notebook,gp]'` from the checkout root and select `.venv/bin/python` as the kernel. Set the sampler to `"random"` or `"tpe"` if you install only the notebook extra.
+- Read [workloads, measurements and constraints](docs/architecture.md) for wave scheduling, latency and throughput definitions, and [search spaces](docs/search-space.md) for sampled and pre-probed campaigns. [GP sampling](docs/gp-sampler.md) and [advanced Metal branches](docs/advanced.md) are optional.
+- Use [W&B tracking](docs/wandb.md) only if you want it. Offline mode records locally. Online mode requires authentication and sends study metrics, settings and summary artifacts.
+
+## License and provenance
+
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [source provenance](docs/PROVENANCE.md) for the Confiron code this project builds on. Any hosted repository must be private.

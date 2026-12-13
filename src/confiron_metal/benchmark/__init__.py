@@ -90,7 +90,7 @@ async def waves(rows, concurrency, function):
 async def measure(config, url, directory, heldout=False):
     rows = [
         json.loads(line)
-        for line in Path(config["heldout" if heldout else "dataset"]).read_text().splitlines()
+        for line in Path(config["heldout" if heldout else "dataset"]).read_text().split("\n")
         if line.strip()
     ]
     workload = config["workload"]
@@ -105,7 +105,7 @@ async def measure(config, url, directory, heldout=False):
                 **config["generation"],
                 "stream": True,
                 "stream_options": {"include_usage": True},
-                "chat_template_kwargs": {"enable_thinking": False},
+                "chat_template_kwargs": {"enable_thinking": False, **config.get("chat_template_kwargs", {})},
             }
             trace = []
             try:

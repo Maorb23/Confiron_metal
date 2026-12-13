@@ -24,8 +24,8 @@ def report(output):
     for root in sorted(output.glob("*")):
         if not (root / "events.jsonl").exists():
             continue
-        events = [json.loads(x) for x in (root / "events.jsonl").read_text().splitlines()]
-        invocations = [json.loads(x) for x in (root / "invocations.jsonl").read_text().splitlines()]
+        events = [json.loads(x) for x in (root / "events.jsonl").read_text().split("\n") if x.strip()]
+        invocations = [json.loads(x) for x in (root / "invocations.jsonl").read_text().split("\n") if x.strip()]
         config = invocations[-1]["config"]
         successes = [
             e
@@ -50,7 +50,7 @@ def report(output):
                 }
             comparison.append(row)
         validation = (
-            [json.loads(x) for x in (root / "validation.jsonl").read_text().splitlines()]
+            [json.loads(x) for x in (root / "validation.jsonl").read_text().split("\n") if x.strip()]
             if (root / "validation.jsonl").exists()
             else []
         )
@@ -103,11 +103,11 @@ def report(output):
             "# Confiron Metal results\n\nEach candidate is compared with its concurrency-specific baseline.\n\n"
         )
         stream.write(
-            "| Concurrency | Baseline | E2E p95 s | TTFT p95 s | TPOT p95 s | Output tok/s |\n|---|---|---|---|---|---|\n"
+            "| Concurrency | Baseline | E2E p95 s | TTFT p95 s | TPOT p95 s | Output tok/s | Accuracy | Scored requests |\n|---|---|---|---|---|---|---|---|\n"
         )
         for group in groups:
             for row in group["measurements"]:
                 stream.write(
-                    f"| {group['concurrency']} | {row['baseline']} | {row['p95_e2e_s']:.5f} | {row['p95_ttft_s']:.5f} | {row['p95_tpot_s']:.5f} | {row['output_tokens_per_s']:.2f} |\n"
+                    f"| {group['concurrency']} | {row['baseline']} | {row['p95_e2e_s']:.5f} | {row['p95_ttft_s']:.5f} | {row['p95_tpot_s']:.5f} | {row['output_tokens_per_s']:.2f} | {row.get('accuracy')} | {row.get('accuracy_n', 0)} |\n"
                 )
     return {"json": str(path), "markdown": str(markdown), "experiments": len(groups)}

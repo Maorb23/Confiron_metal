@@ -19,7 +19,10 @@ def propose(study, candidates, seed):
     choices = torch.eye(len(candidates), dtype=torch.double)
     ids = [t.user_attrs.get("acquisition_candidate", t.params["candidate"]) for t in rows]
     x = choices[ids]
-    y = torch.tensor([[-t.value] for t in rows], dtype=torch.double)
+    from ..objectives import maximize
+
+    sign = 1 if maximize(study) else -1
+    y = torch.tensor([[sign * t.value] for t in rows], dtype=torch.double)
     torch.manual_seed(seed)
     model = SingleTaskGP(x, y, outcome_transform=Standardize(m=1))
     fit_gpytorch_mll(ExactMarginalLogLikelihood(model.likelihood, model))

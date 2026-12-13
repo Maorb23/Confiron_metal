@@ -4,7 +4,26 @@ __pycache__/
 *.egg-info/
 .DS_Store
 runs/
+data/
 *.sqlite*
 
 installation.json
 .ruff_cache/
+
+# Local models and generated artifacts
+/models/
+*.safetensors
+*.gguf
+*.ckpt
+*.pth
+/dist/
+/build/
+.ipynb_checkpoints/
+wandb/
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+.netrc
+.pypirc

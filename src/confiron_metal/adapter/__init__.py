@@ -14,9 +14,25 @@ from ..spaces import ENV_KEYS
 from ..storage import immutable
 
 
+async def stream_engine_log(path, stop):
+    """Mirror the append-only engine file to CLI stdout as it is written."""
+    with path.open() as reader:
+        while True:
+            chunk = reader.read(65536)
+            if chunk:
+                print(chunk, end="", flush=True)
+            elif stop.is_set():
+                return
+            else:
+                await asyncio.sleep(0.2)
+
+
 def resolve_request(config, candidate=None, baseline=False):
     candidate = candidate or {}
     engine = {} if baseline else dict(config["engine"])
+    baseline_memory = config.get("baseline_gpu_memory_utilization")
+    if baseline and baseline_memory is not None:
+        engine["gpu_memory_utilization"] = baseline_memory
     engine.setdefault("max_num_seqs", config["workload"]["concurrency"])
     engine.update({k: v for k, v in candidate.items() if k not in ENV_KEYS})
     env = {} if baseline else dict(config["env"])
@@ -79,6 +95,7 @@ async def engine(config, request, directory):
             env[key] = str(value)
     env.update(
         {
+            "PYTHONUNBUFFERED": "1",
             "CONFIRON_RESOLVED": str(directory / "resolved.json"),
             "CONFIRON_ENV_KEYS": json.dumps(sorted(ENV_KEYS)),
             "HF_HUB_OFFLINE": "1",
@@ -140,6 +157,9 @@ async def engine(config, request, directory):
             *args, env=env, stdout=log, stderr=log, start_new_session=True
         )
         immutable(directory / "process.json", {"pid": process.pid})
+        log_stop = asyncio.Event()
+        log_task = asyncio.create_task(stream_engine_log(directory / "engine.log", log_stop))
+        print(f"[engine] pid={process.pid} log={directory / 'engine.log'}", flush=True)
         url = f"http://127.0.0.1:{port}"
         try:
             async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=2)) as session:
@@ -173,3 +193,5 @@ async def engine(config, request, directory):
                 os.killpg(process.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
+            log_stop.set()
+            await log_task

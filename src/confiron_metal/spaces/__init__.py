@@ -1,6 +1,7 @@
 """Provisional domains; only locally verified effective candidates enter studies."""
 
 from itertools import product
+from math import prod
 
 from ..benchmark.datasets import digest
 
@@ -25,92 +26,6 @@ DOMAINS = {
     "VLLM_METAL_MLA_KERNEL": [0, 1],
 }
 ENV_KEYS = {k for k in DOMAINS if k.isupper()}
-
-
-def gates(config, manifest, candidate):
-    """Return reasons, including unproven eligibility; fail closed."""
-    reasons = []
-    model = manifest["model"]
-    engine = {**config["engine"], **{k: v for k, v in candidate.items() if k not in ENV_KEYS}}
-    env = {**config["env"], **{k: v for k, v in candidate.items() if k in ENV_KEYS}}
-    c = config["workload"]["concurrency"]
-    capacity = engine.get("max_num_seqs", c)
-    if capacity < c:
-        reasons.append("sequence capacity below client concurrency")
-    if "max_num_seqs" in candidate and not config["spaces"]["capacity"] and capacity != c:
-        reasons.append("capacity search disabled")
-    batch = engine.get("max_num_batched_tokens", 8192)
-    if batch < capacity:
-        reasons.append("token budget below sequence capacity")
-    if engine.get("enable_chunked_prefill") is False and batch < config["context"]:
-        reasons.append("unchunked prefill needs budget >= context")
-    if "enable_prefix_caching" in candidate and config["workload"]["prefix"] != "reuse":
-        reasons.append("prefix caching requires explicit reuse workload")
-    for name in candidate:
-        evidence = manifest["parameters"].get(name, {})
-        if not evidence.get("schema_or_source_detected", evidence.get("accepted")):
-            reasons.append(f"{name}: not found in installed schema/source")
-    if "VLLM_METAL_GGUF_FAST_QMV" in candidate:
-        reasons.append(
-            "GGUF_FAST_QMV absent in inspected 0.33.0; explicit version re-verification required"
-        )
-    if "VLLM_METAL_GDN_LAZY_KERNELS" in candidate and not model.get("gdn"):
-        reasons.append("GDN model required")
-    if "VLLM_METAL_NATIVE_SAMPLING" in candidate and config["generation"]["temperature"] == 0:
-        reasons.append("native sampling inactive for greedy generation")
-    if "VLLM_METAL_MLA_KERNEL" in candidate and not (
-        model.get("mla")
-        and model.get("kv_lora_rank") == 512
-        and model.get("qk_rope_head_dim") == 64
-        and model.get("dtype") in {"float16", "bfloat16"}
-        and engine.get("block_size", 16) in {16, 32}
-    ):
-        reasons.append("MLA specialization/dtype/block eligibility not established")
-    if any(k in candidate for k in ("VLLM_METAL_DISABLE_NAX", "VLLM_METAL_NAX_GQA_PREFILL")):
-        if "M5" not in manifest["hardware"].get("chip", "") or model.get("head_dim") not in {
-            128,
-            256,
-        }:
-            reasons.append("NAX chip/head geometry not eligible")
-    if "VLLM_METAL_NAX_GQA_PREFILL" in candidate:
-        if env.get("VLLM_METAL_DISABLE_NAX", 0) == 1 or c != 1 or not model.get("gqa"):
-            reasons.append("grouped NAX requires enabled NAX and single-sequence GQA")
-    if "VLLM_METAL_DISABLE_GQA_DECODE" in candidate:
-        # Context thresholds depend on geometry and installed kernel. Require probe witness too.
-        if not model.get("gqa") or config["context"] < 256:
-            reasons.append("GQA decode geometry/context ineligible")
-    spec = engine.get("speculative_config")
-    additional = engine.get("additional_config") or {}
-    if additional.get("turboquant"):
-        if not config["spaces"]["turboquant"]:
-            reasons.append("TurboQuant branch is opt-in")
-        if model.get("mla") or model.get("head_dim") not in {64, 128, 256, 512}:
-            reasons.append("TurboQuant architecture/head dimension ineligible")
-        if additional.get("k_quant") not in {"q8_0", "q5_0", "q4_0"} or additional.get(
-            "v_quant"
-        ) not in {"q3_0", "q4_0"}:
-            reasons.append("TurboQuant pair outside canonical validated space")
-        if config["optimization"]["accuracy_margin"] is None:
-            reasons.append("TurboQuant requires an accuracy non-inferiority constraint")
-    if spec:
-        if not config["spaces"]["speculative"]:
-            reasons.append("speculation branch is opt-in")
-        if config["optimization"]["accuracy_margin"] is None:
-            reasons.append("speculation requires an accuracy non-inferiority constraint")
-        if spec.get("num_speculative_tokens") not in {1, 2, 3, 5}:
-            reasons.append("speculative width outside provisional space")
-        if (
-            engine.get("async_scheduling") is not False
-            or env.get("VLLM_METAL_DECODE_PIPELINE", 0) != 0
-        ):
-            reasons.append("speculation requires synchronous scheduling and decode pipeline off")
-        if model.get("hybrid") and (
-            spec.get("method") != "ngram"
-            or not model.get("gdn")
-            or env.get("VLLM_METAL_GDN_LAZY_KERNELS", 1) != 1
-        ):
-            reasons.append("hybrid speculation requires ngram and lazy GDN")
-    return reasons
 
 
 def advanced(config, manifest):
@@ -155,13 +70,126 @@ def advanced(config, manifest):
     return result
 
 
+def selected_candidates(config):
+    """Check selected dimensions and optionally expand a finite candidate list."""
+    selection = config.get("search_space")
+    if selection is None:
+        return None  # Preserve the original provisional-domain discovery behavior.
+    if not isinstance(selection, dict) or set(selection) - {
+        "parameters",
+        "mode",
+        "candidates",
+        "max_candidates",
+        "include_advanced",
+    }:
+        raise ValueError("Invalid search_space fields")
+    parameters = selection.get("parameters", {})
+    mode = selection.get("mode", "single")
+    explicit = selection.get("candidates", [])
+    limit = selection.get("max_candidates", 256)
+    if mode not in {"single", "grid", "sample"}:
+        raise ValueError("search_space.mode must be single, grid or sample")
+    if type(limit) is not int or not 1 <= limit <= 10000:
+        raise ValueError("search_space.max_candidates must be between 1 and 10000")
+    if not isinstance(parameters, dict) or not isinstance(explicit, list):
+        raise ValueError("Search parameters must be an object and candidates a list")
+
+    def validate_value(name, value):
+        if name not in DOMAINS:
+            raise ValueError(f"Unknown search parameter: {name}")
+        if name == "max_num_seqs":
+            valid = type(value) is int and value > 0
+        elif name in {
+            "max_num_batched_tokens", "block_size",
+            "MLX_MAX_OPS_PER_BUFFER", "MLX_MAX_MB_PER_BUFFER",
+        }:
+            valid = (name == "MLX_MAX_MB_PER_BUFFER" and value is None) or (
+                type(value) is int and value > 0
+            )
+        elif name == "gpu_memory_utilization":
+            valid = type(value) in {int, float} and 0 < value < 1
+        else:
+            valid = any(type(value) is type(v) and value == v for v in DOMAINS[name])
+        if not valid:
+            raise ValueError(f"{name}: value {value!r} outside provisional domain")
+
+    for name, values in parameters.items():
+        if not isinstance(values, list) or not values:
+            raise ValueError(f"{name}: select a nonempty list of values")
+        for value in values:
+            validate_value(name, value)
+    for candidate in explicit:
+        if not isinstance(candidate, dict) or not candidate:
+            raise ValueError("Explicit search candidates must be nonempty objects")
+        for name, value in candidate.items():
+            if name in {"additional_config", "speculative_config"}:
+                if not isinstance(value, dict):
+                    raise ValueError(f"{name} must be an object")
+            else:
+                validate_value(name, value)
+    if mode == "sample":
+        if explicit:
+            raise ValueError("Use grid/single mode for explicit complete candidates")
+        return []  # Sample dimensions per trial; never enumerate the Cartesian product.
+    count = (
+        (prod(map(len, parameters.values())) if parameters else 0)
+        if mode == "grid"
+        else sum(map(len, parameters.values()))
+    )
+    if count + len(explicit) > limit:
+        raise ValueError(f"Selected search space exceeds max_candidates={limit}")
+    candidates = (
+        [dict(zip(parameters, values)) for values in product(*parameters.values())]
+        if mode == "grid" and parameters
+        else [{name: value} for name, values in parameters.items() for value in values]
+    )
+    unique = {digest(c): c for c in candidates + explicit}
+    return list(unique.values())
+
+
 def provisional(config, manifest):
+    selected = selected_candidates(config)
+    if selected is not None:
+        selection = config["search_space"]
+        if selection.get("mode") == "sample":
+            # A compact value catalog for doctor, not a Cartesian candidate list.
+            return [
+                {name: value}
+                for name, values in selection.get("parameters", {}).items()
+                for value in values
+            ] + (advanced(config, manifest) if selection.get("include_advanced", True) else [])
+        candidates = selected + (
+            advanced(config, manifest) if selection.get("include_advanced", True) else []
+        )
+        if len(candidates) > selection.get("max_candidates", 256):
+            raise ValueError("Selected space including advanced candidates exceeds max_candidates")
+        return list({digest(candidate): candidate for candidate in candidates}.values())
     c = config["workload"]["concurrency"]
     domains = {
         **DOMAINS,
         "max_num_seqs": [c, 2 * c, 4 * c] if config["spaces"]["capacity"] else [c],
     }
     return [{k: v} for k, values in domains.items() for v in values] + advanced(config, manifest)
+
+
+def sample_candidate(trial, config, manifest):
+    """Suggest enabled dimensions directly; check compatibility before engine launch."""
+    selection = config["search_space"]
+    forced = {}
+    branches = advanced(config, manifest) if selection.get("include_advanced", True) else []
+    if branches:
+        branch = trial.suggest_categorical("advanced_branch", ["base", "advanced"])
+        if branch == "advanced":
+            choice = trial.suggest_categorical("advanced_candidate", list(range(len(branches))))
+            forced = branches[choice]
+    return {
+        **{
+            name: trial.suggest_categorical(name, values)
+            for name, values in selection.get("parameters", {}).items()
+            if name not in forced
+        },
+        **forced,
+    }
 
 
 def canonical_resolved(resolved):
@@ -174,9 +202,16 @@ def validated_candidates(config, manifest, probes, baseline_resolved=None):
     accepted, excluded, seen = [], [], set()
     if baseline_resolved is not None:
         seen.add(digest(canonical_resolved(baseline_resolved)))
+    allowed = (
+        {digest(c) for c in provisional(config, manifest)}
+        if config.get("search_space") is not None
+        else None
+    )
     for probe in probes:
         candidate = probe["candidate"]
-        reasons = gates(config, manifest, candidate)
+        reasons = []
+        if allowed is not None and digest(candidate) not in allowed:
+            reasons.append("candidate outside selected search_space")
         if probe.get("status") != "effective":
             reasons.append("execution effect not established")
         if reasons:

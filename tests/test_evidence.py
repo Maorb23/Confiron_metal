@@ -7,7 +7,7 @@ from confiron_metal.benchmark.runtime import Generation
 from confiron_metal.benchmark.scorers import extraction_score
 from confiron_metal.cli import effect
 from confiron_metal.config import DEFAULTS, merge
-from confiron_metal.spaces import advanced, gates
+from confiron_metal.spaces import advanced
 
 
 def test_frozen_manifest_roundtrip_and_reference_tampering(tmp_path):
@@ -72,10 +72,8 @@ def test_advanced_domains_and_mla_exclusion():
     specs = [c for c in candidates if "speculative_config" in c]
     assert len(pairs) == 6
     assert {c["speculative_config"]["num_speculative_tokens"] for c in specs} == {1, 2, 3, 5}
-    assert all(not gates(config, manifest, c) for c in candidates)
     manifest["model"]["mla"] = True
     assert all("additional_config" not in c for c in advanced(config, manifest))
-    assert gates(config, manifest, pairs[0])
 
 
 def test_extraction_type_strictness_and_duplicate_key_rejection():

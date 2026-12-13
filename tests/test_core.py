@@ -10,7 +10,7 @@ from confiron_metal.cli import effect
 from confiron_metal.config import DEFAULTS, identity, merge
 from confiron_metal.optimization import constraints, open_study
 from confiron_metal.reporting import pareto
-from confiron_metal.spaces import DOMAINS, gates, validated_candidates
+from confiron_metal.spaces import DOMAINS, validated_candidates
 from confiron_metal.storage import append, classify
 
 
@@ -35,24 +35,10 @@ def test_concurrency_identity_and_capacity():
     c["workload"]["concurrency"] = 4
     assert resolve_request(c, baseline=True)["engine"]["max_num_seqs"] == 4
     assert identity(c, m) != first
-    assert gates(c, m, {"max_num_seqs": 2})
     c["spaces"]["capacity"] = True
-    assert not gates(c, m, {"max_num_seqs": 8})
     c["engine"]["max_num_seqs"] = 8
     assert resolve_request(c)["engine"]["max_num_seqs"] == 8
     assert resolve_request(c, baseline=True)["engine"]["max_num_seqs"] == 4
-
-
-def test_conditional_space():
-    c, m = fixture()
-    assert gates(c, m, {"VLLM_METAL_NATIVE_SAMPLING": 1})
-    assert gates(c, m, {"VLLM_METAL_GGUF_FAST_QMV": 1})
-    assert gates(c, m, {"VLLM_METAL_GDN_LAZY_KERNELS": 1})
-    assert gates(c, m, {"VLLM_METAL_DISABLE_NAX": 1})
-    assert gates(c, m, {"enable_chunked_prefill": False, "max_num_batched_tokens": 256})
-    c["workload"]["prefix"] = "reuse"
-    assert not gates(c, m, {"enable_prefix_caching": True})
-    assert gates(c, m, {"speculative_config": {"method": "ngram"}, "async_scheduling": True})
 
 
 def test_normalization_and_effect():
