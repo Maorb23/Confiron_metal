@@ -267,7 +267,7 @@ def add_overrides(parser):
     for flag in ("gpqa-config", "sharegpt-config", "model-path", "output"):
         group.add_argument("--" + flag, type=Path, **options)
     group.add_argument("--dataset", choices=["sharegpt", "gpqa"], **options)
-    group.add_argument("--sampler", choices=["random", "tpe", "gp", "botorch"], **options)
+    group.add_argument("--sampler", choices=["random", "tpe", "gp"], **options)
     group.add_argument("--wandb-mode", choices=["online", "offline", "disabled"], **options)
     group.add_argument("--prefix-mode", choices=["fresh", "reuse"], **options)
     from .objectives import OBJECTIVES

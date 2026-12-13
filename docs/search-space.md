@@ -43,5 +43,4 @@ Add complete configurations with `search_space.candidates`. Run
 add `--parameter NAME --value JSON` for a single setting. Use
 `--candidate-file candidate.json` with `--probe` for one complete configuration.
 Reuse the same config, concurrency and output directory for optimization.
-BoTorch works with the finite, locally verified candidate set. Set
-`campaign_tag` to start a fresh study when revising the verified candidate set.
+Set `campaign_tag` to start a fresh study when revising the verified candidate set.

@@ -16,7 +16,6 @@ license-files = ["LICENSE", "NOTICE"]
 gp = ["scipy>=1.11,<2", "torch>=2.2,<3"]
 wandb = ["wandb>=0.19,<1"]
 datasets = ["transformers>=5,<6", "huggingface-hub>=0.30,<2"]
-botorch = ["botorch>=0.15,<0.18", "gpytorch>=1.14,<2"]
 notebook = ["ipykernel>=6,<8", "matplotlib>=3.10,<4", "pandas>=2,<4"]
 dev = ["pytest==9.2.0", "pytest-asyncio>=1,<2", "ruff>=0.14,<1"]
 

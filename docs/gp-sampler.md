@@ -1,8 +1,7 @@
 # GP sampling
 
 Set `SAMPLER = "gp"` in the notebook or `optimization.sampler` to `"gp"`
-in a saved campaign config. This selects Optuna 4.9.0's actual `GPSampler`,
-not TPE or the older finite-candidate BoTorch path.
+in a saved campaign config. This selects Optuna 4.9.0's `GPSampler`.
 
 Install optional dependencies in the optimizer/notebook environment:
 

@@ -10,7 +10,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--runtime", required=True)
 p.add_argument(
     "--extra", action="append",
-    choices=["notebook", "gp", "botorch", "dev", "datasets", "wandb"], default=[],
+    choices=["notebook", "gp", "dev", "datasets", "wandb"], default=[],
 )
 args = p.parse_args()
 root = Path(__file__).resolve().parents[1]

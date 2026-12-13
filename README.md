@@ -79,12 +79,17 @@ gpqa_campaign validate --finalists 2
 confiron-metal report --output runs
 ```
 
-Preview writes the resolved config and prints every active search dimension.
-The three `--param` flags override those ranges in
-[the default campaign settings](experiments/metal_settings.py), whose remaining
-dimensions stay active. Optimization measures its own baseline and refreshes
-it every two trial proposals. The shared command keeps the study conditions
-consistent for validation. If you want W&B tracking, install the extra and
+`gpqa_campaign` is the shell function defined above. It passes the same model,
+workload, and search settings to each campaign command. Define it again if you
+open a new terminal.
+
+- Preview saves the resolved configuration and prints all active search parameters. The three --param flags change the ranges for those parameters. Other parameters from the default campaign settings remain active.
+- Optimize measures a baseline, then refreshes it every two trial proposals while searching for better settings.
+- Validate reruns up to the two best qualifying settings against a fresh baseline on 64 held-out GPQA questions.
+- Report reads the saved results and writes JSON and Markdown reports under runs/.
+
+
+If you want W&B tracking, install the extra and
 authenticate first. Then use this invocation in place of the local optimize
 command. [W&B setup and uploaded fields](docs/wandb.md)
 
@@ -108,18 +113,6 @@ check `validation` for the paired held-out metrics and constraints.
 To inspect just that study, run
 `confiron-metal campaign inspect --study runs/YOUR_STUDY_ID`.
 
-### Try the search on the bundled prompts
-
-Use the [small tuning config](examples/tune.json) from the quickstart to check
-the workflow with four proposals on the bundled synthetic prompts.
-
-```sh
-confiron-metal optimize --config examples/tune.json --output runs/quickstart
-confiron-metal validate --config examples/tune.json --output runs/quickstart --finalists 2
-confiron-metal report --output runs/quickstart
-```
-
-The saved [smoke results](docs/results/SUMMARY.md) show why held-out checks matter. With Qwen3.5-0.8B on an M4 Pro, vLLM Metal 0.33.0, vLLM 0.33.0+cpu and MLX 0.32.4, the concurrency-2 finalist lowered held-out E2E p95 from 420.5 to 399.8 ms. The concurrency-1 finalist regressed from 305.5 to 542.0 ms. Those are means from two independent restarts on eight held-out prompts with a 512-token context and 16-token output cap. Treat them as workflow evidence from that machine and workload.
 
 ## Bring your own workload
 
@@ -131,4 +124,4 @@ The saved [smoke results](docs/results/SUMMARY.md) show why held-out checks matt
 
 ## License and provenance
 
-[Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [source provenance](docs/PROVENANCE.md) for the Confiron code this project builds on. Any hosted repository must be private.
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE) for the Confiron code this project builds on. Any hosted repository must be private.

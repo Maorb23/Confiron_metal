@@ -184,8 +184,7 @@ def make_sampler(config):
             constraints_func=trial_constraints,
             warn_independent_sampling=True,
         )
-    if name in {"tpe", "botorch"}:
-        # The finite BoTorch workflow uses TPE only for its startup exploration.
+    if name == "tpe":
         return optuna.samplers.TPESampler(
             seed=config["seed"],
             n_startup_trials=settings["startup_trials"],
@@ -237,11 +236,6 @@ async def optimize(config, manifest, root):
              sampler=config["optimization"]["sampler"],
              proposals=config["optimization"]["trials"])
     dimensional = config.get("search_space", {}).get("mode") == "sample"
-    if dimensional and config["optimization"]["sampler"] == "botorch":
-        raise ValueError(
-            "BoTorch requires a pre-probed finite candidate set; "
-            "use random, tpe, or gp for dimension sampling"
-        )
     # Validate optional GP dependencies before launching even the initial baseline.
     sampler = make_sampler(config)
     probes = (
@@ -299,12 +293,6 @@ async def optimize(config, manifest, root):
         trial = study.ask()
         if dimensional:
             candidate = sample_candidate(trial, config, manifest)
-        elif settings["sampler"] == "botorch" and len(completed_ids) >= settings["startup_trials"]:
-            from .botorch import propose
-
-            choice = propose(study, candidates, config["seed"] + trial.number)
-            trial.suggest_categorical("candidate", list(range(len(candidates))))
-            trial.set_user_attr("acquisition_candidate", choice)
         else:
             choice = trial.suggest_categorical("candidate", list(range(len(candidates))))
         if not dimensional:

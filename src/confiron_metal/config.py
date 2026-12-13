@@ -123,8 +123,8 @@ def load(path, concurrency=None):
     if config["generation"]["max_tokens"] < 2:
         raise ValueError("At least two output tokens needed for TPOT")
     settings = config["optimization"]
-    if settings["sampler"] not in {"random", "tpe", "gp", "botorch"}:
-        raise ValueError("Unknown sampler; choose random, tpe, gp, or botorch")
+    if settings["sampler"] not in {"random", "tpe", "gp"}:
+        raise ValueError("Unknown sampler; choose random, tpe, or gp")
     if any(
         type(settings[k]) is not int or settings[k] < 1
         for k in ("trials", "repeats", "startup_trials", "baseline_interval")
