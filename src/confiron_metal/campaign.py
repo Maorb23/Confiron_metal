@@ -340,8 +340,8 @@ def override_request_counts(settings, args, levels):
             setattr(settings, prefix + suffix, counts)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def _main(argv, *, prog):
+    parser = argparse.ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("command", choices=["preview", "doctor", "baseline", "optimize", "validate", "report", "inspect"])
     parser.add_argument("--settings", default="experiments/metal_settings.py")
     selection = parser.add_mutually_exclusive_group()
@@ -349,7 +349,7 @@ def main():
     selection.add_argument("--all-levels", action="store_true")
     parser.add_argument("--study", help="Study directory for inspect")
     add_overrides(parser)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.command == "inspect":
         if not args.study:
             parser.error("inspect requires --study")
@@ -372,9 +372,13 @@ def main():
             run_cli(settings, args.command, level, config, extra)
 
 
-if __name__ == "__main__":
+def main(argv=None, *, prog=None):
     try:
-        main()
+        _main(argv, prog=prog)
     except KeyboardInterrupt:
         print("\nInterrupted; CLI and engine shutdown requested.", file=sys.stderr)
         raise SystemExit(130)
+
+
+if __name__ == "__main__":
+    main()

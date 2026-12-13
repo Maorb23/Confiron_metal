@@ -18,16 +18,16 @@ changed.
 
 ```sh
 source .venv/bin/activate
-python -m confiron_metal.campaign preview
-python -m confiron_metal.campaign preview --settings experiments/metal_settings.py --concurrency 2
-python -m confiron_metal.campaign preview --all-levels
-python -m confiron_metal.campaign doctor --concurrency 1
-python -m confiron_metal.campaign baseline --concurrency 1
-python -m confiron_metal.campaign optimize --concurrency 1
-python -m confiron_metal.campaign optimize --all-levels
-python -m confiron_metal.campaign validate --concurrency 1
-python -m confiron_metal.campaign report
-python -m confiron_metal.campaign inspect --study runs/YOUR_STUDY_ID
+confiron-metal campaign preview
+confiron-metal campaign preview --settings experiments/metal_settings.py --concurrency 2
+confiron-metal campaign preview --all-levels
+confiron-metal campaign doctor --concurrency 1
+confiron-metal campaign baseline --concurrency 1
+confiron-metal campaign optimize --concurrency 1
+confiron-metal campaign optimize --all-levels
+confiron-metal campaign validate --concurrency 1
+confiron-metal campaign report
+confiron-metal campaign inspect --study runs/YOUR_STUDY_ID
 ```
 
 Use a real directory in place of `runs/YOUR_STUDY_ID`. `inspect` reads the saved Optuna
@@ -74,7 +74,7 @@ path printed by [GPQA preparation](../docs/gpqa.md).
 
 ```sh
 GPQA_CONFIG="data/gpqa/prepared/YOUR_PREPARATION_ID/config.json"
-python -m confiron_metal.campaign preview \
+confiron-metal campaign preview \
   --campaign-tag qwen4b-gp-fresh-02 \
   --wandb-run-name qwen4b-gp-fresh-02-c1 \
   --dataset gpqa \
@@ -101,7 +101,7 @@ flags accept `none`, for example `--accuracy-margin none`.
 For additional settings, use JSON values:
 
 ```sh
-python -m confiron_metal.campaign preview \
+confiron-metal campaign preview \
   --set 'GPQA_REQUESTS_PER_CONCURRENCY={"1":16,"2":32}' \
   --set 'TELEMETRY={"enabled":false}' \
   --set 'MAX_OUTPUT_TOKENS=64'

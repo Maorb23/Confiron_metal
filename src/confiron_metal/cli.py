@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import json
+import sys
 from pathlib import Path
 
 from .capabilities import inspect
@@ -178,7 +179,16 @@ def summary(result):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Standalone private local Metal campaigns")
+    if sys.argv[1:2] == ["campaign"]:
+        from .campaign import main as campaign_main
+
+        campaign_main(sys.argv[2:], prog="confiron-metal campaign")
+        return
+
+    parser = argparse.ArgumentParser(
+        description="Standalone private local Metal campaigns",
+        epilog="For prepared workloads and campaign flags, run confiron-metal campaign --help.",
+    )
     parser.add_argument("command", choices=["doctor", "baseline", "optimize", "validate", "report"])
     parser.add_argument("--config", default="examples/smoke.json")
     parser.add_argument("--output", default="runs")
